@@ -5,9 +5,9 @@
 ### Boolean
 
 The type `bool` can either be _no_ or _yes_:
-* `yes **or** no = yes`
-* `yes **xor** yes = no`
-* `yes **and** no = no`
+* `yes or no = yes`
+* `yes xor yes = no`
+* `yes and no = no`
 * `yes != no` is true
 
 ### Integer
