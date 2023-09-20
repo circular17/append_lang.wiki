@@ -17,7 +17,7 @@ A constant is defined by a name, a type (optional) and a value:
 
 ## Variable declarations
 
-Variables in Append are mutable, allowing their values to be altered post-declaration. The keyword `var` is used to declare them.
+Variables in Append are mutable, allowing their values to be altered post-declaration. The [[keyword|Keywords]] `var` is used to declare them.
 
 A variable is defined by a name, a type (optional) and value (optional). At least the type or the value must be specified:
 * `var age int` defines the `age` variable but not its value.
@@ -30,4 +30,4 @@ Variables can be modified:
 * `hello[0] := 5` sets the first value of the array (supposing it was properly defined).
 
 Variables can be passed as mutable to functions:
-* `mut year addOne` supposing the function addOne increments the parameter.
+* `mut year addOne` supposing the function `addOne` increments the parameter.
