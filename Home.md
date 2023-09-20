@@ -1,11 +1,13 @@
 Welcome to the Append language wiki!
 
-[[Predefined types]]
+[[Predefined types]]: the building blocks for data.
 
-[[Variable and constant declarations]]
+[[Type declarations]]: to create new types.
 
-[[Function declarations]]
+[[Variable and constant declarations]]: how to introduce data.
 
-[[Lambda functions]]
+[[Function calls]]: how to call functions using the Append fluent style.
 
-[[Type declarations]]
+[[Function declarations]]: how to define functions.
+
+[[Lambda functions]]: functions can also be embedded in expressions for functional style.
