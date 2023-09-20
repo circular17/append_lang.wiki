@@ -10,7 +10,7 @@ Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  
 -----------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
 Tuple        T*U           Yes       No          Yes         Yes        No        No       No
 List         [T]           Yes       Yes         No          Yes        No        No       No
-Linked list  ::T           Yes       No          Yes         No         Yes       No       No
+Linked list  ::T           Yes       No          No          No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
 Sequence     seq->T        No        No          No          No         No        No       Yes
 ```
