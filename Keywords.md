@@ -6,7 +6,7 @@
 * `sub` introduces a [[subroutine|Function declarations]] i.e. a function without return value.
 * `type` introduces a [[type|Type declarations]].
 
-## Type keywords
+## Type keywords
 
 * `any` represents any type.
 * `set` prefixes a [[set]] of value, or introduces the setter of a property within a record.
