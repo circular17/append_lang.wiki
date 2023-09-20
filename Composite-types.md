@@ -19,6 +19,13 @@ A [[linked list]] is similar to a list except it is built by joining the items w
 * `12::34::67::<>` is a linked list of type `::int` with 3 elements
 * `12::others` is linked list with tail `others`, another linked list for elements after the head `12`.
 
+### Sequence
+
+A [[sequence]] is a lazy evaluated list. It can be expressed literally as a regular list:
+* `seq{1, 2, 3}` is a sequence that will enumerate the numbers from 1 to 3.
+
+Or they can be built using a `yield` instruction.
+
 ### Set
 
 A [[set]] is a collection of unique values of the same type. It is not ordered and elements can be added or deleted:
