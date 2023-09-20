@@ -1,0 +1,50 @@
+## General declaration keywords
+
+* `let` introduces a [[constant|Variable and constant declarations]].
+* `var` introduces a [[variable|Variable and constant declarations]]. It can be used within a record.
+* `fun` introduces a [[function|Function declarations]] with a return value.
+* `sub` introduces a [[subroutine|Function declarations]] i.e. a function without return value.
+* `type` introduces a [[type|Type declarations]].
+
+## Type keywords
+
+* `any` represents any type.
+* `set` prefixes a [[set]] of value, or introduces the setter of a property within a record.
+* `dict` prefixes a [[dictionary]].
+* `seq` prefixes a [[sequence]].
+* `yes` and `no` are the two possible boolean values.
+
+## Record keywords
+
+* `var` as seen above modifies a member to be a variable.
+* `const` modifies a member to be a constant (cannot even be modified when cloning the record).
+* `base` specifies that a base member is required or assigned.
+* `init` specifies that a member needs to be defined in the constructor.
+* `prop` introduces a property of a record.
+* `new` starts the constructor block of code (ended with `end` keyword).
+
+## Function keywords
+
+* `async` appears before `fun` or `sub` to modify a function to be asynchronous.
+* `global` appears before `fun` or `sub` to modify a function to be accessible outside of module even if the module is not imported explicitly (useful for operator overloading).
+* `defer` is a suffix to a function called to return the promise instead of the result.
+* `mut` is a prefix to a parameter to indicate its content is going to be changed by the function.
+* `return` returns to the caller (useful to exit in advance).
+
+## Code blocks keywords
+
+* `do` starts a code block. Alternatively a function result can be defined with an arrow `=>` and an inline block is within braces `{`...`}`.
+* `end` ends a code block.
+* `while` introduces a conditional loop.
+* `wise` after a variable introduce a block where the variable members are directly accessible with `.`.
+* `when` introduces the error matching block.
+* `resume` instructs to resume execution after an error.
+
+## Operator keywords
+
+* `or` is the logical disjunction.
+* `xor` is the exclusive or.
+* `in` checks if an element is within a collection.
+* `else` is for the alternative in the ternary expression: ...`?` ... `else` ...
+* `case` introduces an inline case statement.
+* `other` handles all remaining cases in a case statement.
