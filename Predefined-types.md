@@ -32,7 +32,7 @@ The type `str` contains a sequence of Unicode characters. While strings are not 
 ## Void value
 
 The void value `()` is the only possible value for the void type `()`. It can be used as parameter or return value to indicate that no value is expected.
-* `() greetings` calls the function `greetings` without parameter (a [[function call]] is always in second position)
+* `() greetings` calls the function `greetings` without parameter (a [[function call|Function calls]] is always in second position)
 * `var f int -> ()` indicates the type for a function f taking an int as parameter and returning nothing
 
 ### Voidable type
