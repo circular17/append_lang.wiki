@@ -52,7 +52,7 @@ fun () "someStuff": () | #err any | #notNecessary any do
     // regular body of the function
 when
     | #note @message -> resume // prevent a note from stopping the function
-    | #notNecessary @message -> "This processing is not necessary so we'll stop" print
+    | #notNecessary @message -> "Processing is unnecessary so lets stop" print
     | #warning @message -> {
         "We have been warned but we will continue anyway: {message}" print
         resume
