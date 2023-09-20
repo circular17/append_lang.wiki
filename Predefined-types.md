@@ -1,5 +1,3 @@
-# Predefined types
-
 ## Scalar types
 
 ### Boolean
