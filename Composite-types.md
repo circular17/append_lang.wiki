@@ -21,7 +21,7 @@ A [[linked list]] is similar to a list except it is built by joining the items w
 
 ### Sequence
 
-A [[sequence]] is a lazy evaluated list. It can be expressed like a function. For example:
+A [[sequence]] is a lazy evaluated list. It can be expressed like a [[function|Function declarations]]. For example:
 ```append
 seq n int "getNumbersSeq": int do
     var i int = 0
