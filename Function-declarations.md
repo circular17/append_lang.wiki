@@ -1,5 +1,7 @@
 In Append, function declaration adopt the same word order as when they are called within expressions. The function itself is surrounded by double quotes to make it stand out.
 
+The lines begin with the kind of function: `fun` if it returns a value, `sub` (for subroutine) if it doesn't and finally `seq` if it is a lazy-evaluated [[sequence]].
+
 ## Regular definition
 
 One-liner functions can be done by providing the result after an arrow `=>`:
@@ -16,14 +18,12 @@ Here the function is called recursively.
 
 More complex functions can have a body in a `do`...`end` block. Moreover they can override an operator:
 ```append
-fun () "doProcess" do
+sub () "doProcess" do
     () firstPart
     () secondPart
     () thirdPart
-    #done
 end
 ```
-The return value is the last instruction. Here it is the tag `#done`.
 
 ## Function as constant or variable
 
