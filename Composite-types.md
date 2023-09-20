@@ -28,31 +28,30 @@ Note: in records, keys are identifiers with potential varied types. Record value
 ## Collections
 
 ### Tuple
+A [[tuple]] aggregates a fixed number of values without naming them, in a certain order:
+* `(12, 47)` has type `int * int`.
+* `("hello", 12.23)` has type `str * float`.
 
-A [[tuple]] is an aggregation of values, that has fixed length, is ordered and values are not named:
-* `(12, 47)` is a tuple of type `int * int`
-* `("hello", 12.23)` is a tuple of type `str * float`
-
-Tuples can be deconstructed:
-* `let (x, y) = (3, 4)` will deconstruct the tuple `(3, 4)` so `x` will be equal to `3`
+You can deconstruct tuples:
+* `let (x, y) = (3, 4)` would assign the value `3` to `x`.
 
 ### List
 
 A [[list]] is a series of values of the same type, that has variable length and is ordered. It can be accessed by index:
-* `let a = [1, 2, 3]` defines a constant list of type `[int]`
-* `a[1] = 2` is true
+* `let a = [1, 2, 3]` defines a constant list of type `[int]`.
+* `a[1] = 2` is true.
 
 ### Linked list
 
 A [[linked list]] is similar to a list except it is built by joining the items with `::` operator and ending with the empty linked list `<>`:
-* `12::34::67::<>` is a linked list of type `::int` with 3 elements
+* `12::34::67::<>` is a linked list of type `::int` with 3 elements.
 * `12::others` is linked list with tail `others`, another linked list for elements after the head `12`.
 
 ### Set
 
 A [[set]] is a collection of unique values of the same type. It is not ordered and elements can be added or deleted:
-* `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`
-* `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`
+* `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`.
+* `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`.
 
 ### Sequence
 
@@ -74,9 +73,10 @@ All collections are compatible with the `seq` type because they can be enumerate
 
 ### Dictionary
 
-A [[dictionary]] is a collection of unique keys associated with values. It is not ordered and keys can be added or deleted:
-* `var d = dict{5 -> "five", 7 -> "seven"}` defines a variable dictionary of type `dict{int -> str}`
-* `d[5] := "cinco"` changes the value associated with the key `5`
+A [[dictionary]] pairs unique keys with corresponding values.
+* `var d = dict{5 -> "five", 7 -> "seven"}` defines a variable dictionary of type `dict{int -> str}`.
+* `d[5] := "cinco"` changes the value associated with the key `5`.
+* `mut d del 5` removes the key `5`.
 
 ### Record
 
@@ -95,11 +95,11 @@ A [[record]] represents a collection of named values. While they bear similariti
 
 ## Tagged value
 
-A tag can be put before any value to express a [[tagged value]]. Tags are used for example to express success or errors:
-* `#ok 42` is of type `#ok int` and expresses the success of a function, returning the value 42
-* `#done()` or `#done` expresses the success of a function, but without return value
+[[Tagging a value|Tagged value]] clarifies its intent, especially useful for conveying success or errors:
+* `#ok 42` is of type `#ok int` and expresses the success of a function, returning the value 42.
+* `#done()` or `#done` expresses the success of a function, but without return value.
 
 These results can be handled with [[pattern matching]].
 
-Tags are ordered:
-* `#ok #found 42` is `#ok (#found 42)` where #ok is the containing tag.
+You can nest tags for a more nuanced expression:
+* `#ok #found 42` is equivalent to `#ok (#found 42)` where #ok is the enveloping tag.
