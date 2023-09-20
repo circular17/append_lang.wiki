@@ -2,6 +2,8 @@ Append is a programming language crafted on the core philosophy of appending act
 
 [[Predefined types]]: the building blocks for data.
 
+[[Keywords]] and [[operators|Operators]]: building blocks of the language.
+
 [[Type declarations]]: to create new types.
 
 [[Variable and constant declarations]]: how to introduce data.
