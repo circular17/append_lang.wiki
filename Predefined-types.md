@@ -40,6 +40,7 @@ The void value `()` is the only possible value for the void type `()`. It can be
 A [[voidable type]] is the union of any type and the void type and be expressed by putting `?` suffix:
 * `int?` is the same as the type `int | ()` and indicates either a number or void
 * `str?` is either void `()`, empty string `""` or a non empty string
+* `name ?? "noname"` will [[coalesce|Coalescing operator]] to the value `"noname"` if `name` is `void` 
 
 ## Composite types
 
@@ -70,6 +71,7 @@ A [[linked list]] is similar to a list except it is built by joining the items w
 
 A [[set]] is a collection of unique values of the same type. It is not ordered and elements can be added or deleted:
 * `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`
+* `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`
 
 ### Dictionary
 
