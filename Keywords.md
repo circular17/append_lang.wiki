@@ -16,36 +16,36 @@
 
 ## Record keywords
 
-* `var` as seen above modifies a member to be a variable.
-* `const` modifies a member to be a constant (cannot even be modified when cloning the record).
+* `var` as seen above modifies a member of a [[record]] to be a variable.
+* `const` modifies a member to be a constant (cannot even be modified when cloning the [[record]]).
 * `base` specifies that a base member is required or assigned.
 * `init` specifies that a member needs to be defined in the constructor.
-* `prop` introduces a property of a record.
+* `prop` introduces a property of a [[record]].
 * `new` starts the constructor block of code (ended with `end` keyword).
 
 ## Function keywords
 
-* `async` appears before `fun` or `sub` to modify a function to be asynchronous.
-* `global` appears before `fun` or `sub` to modify a function to be accessible outside of module even if the module is not imported explicitly (useful for operator overloading).
+* `async` appears before `fun` or `sub` to modify a [[function|Function declarations]] to be asynchronous.
+* `global` appears before `fun` or `sub` to modify a [[function|Function declarations]] to be accessible outside of module even if the module is not imported explicitly (useful for [[operator|Operators]] overloading).
 * `defer` is a suffix to a function called to return the promise instead of the result.
-* `mut` is a prefix to a parameter to indicate its content is going to be changed by the function.
+* `mut` is a prefix to a parameter to indicate its content is going to be changed by the [[function|Function declarations]].
 * `return` returns to the caller (useful to exit in advance).
-* `yield` returns one value for the sequence and pause until next element is queried.
+* `yield` returns one value for the [[sequence]] and pauses until next element is queried.
 
 ## Code blocks keywords
 
 * `do` starts a code block. Alternatively a function result can be defined with an arrow `=>` and an inline block is within braces `{`...`}`.
 * `end` ends a code block.
 * `while` introduces a conditional loop.
-* `wise` after a variable introduce a block where the variable members are directly accessible with `.`.
+* `wise` after a variable introduce a [[wise block]] where the variable members are directly accessible with `.`.
 * `when` introduces the error matching block.
 * `resume` instructs to resume execution after an error.
 
-## Operator keywords
+## Operator-like keywords
 
-* `or` is the logical disjunction.
+* `or` is the logical disjunction and symmetric to the `&` [[operator|Operators]].
 * `xor` is the exclusive or.
 * `in` checks if an element is within a collection.
 * `else` is for the alternative in the ternary expression: ...`?` ... `else` ...
-* `case` introduces an inline case statement.
+* `case` introduces an inline case statement as the `|` symbol on a next line would.
 * `other` handles all remaining cases in a case statement.
