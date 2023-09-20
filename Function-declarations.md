@@ -7,7 +7,7 @@ The lines begin with the kind of function: `fun` if it returns a value, `sub` (f
 One-liner functions can be done by providing the result after an arrow `=>`:
 * `fun x "sqr" => x * x` will compute the square of `x`
 
-The type of a parameter can be specified just after it and the parameters can be matched:
+The type of a parameter can be specified just after it and the parameters can be [[matched|Pattern matching]]:
 ```append
 fun n int "factorial"
     | < 0 -> #err "Expecting positive number"
@@ -34,11 +34,14 @@ fun () getNumber: int do
 end // result will be 3
 ```
 
-Function can also override an operator.
+Function can also override an [[operator|Operators]]. For example to make the `+` operator return the concatenation of two strings:
+```append
+fun str1 str "+" str2 str => str1 ++ str2
+```
 
 ## Function as constant or variable
 
-A function can be defined as a constant or a variable using an expression.
+A function can be defined as a [[constant or variable|Constant and variable declarations]] using an expression.
 ```append
 let h = f >> g // h is the composition of f then g
 let double = :x => x*2 // doubles the value of x
@@ -46,4 +49,4 @@ let double = :x => x*2 // doubles the value of x
 
 When doing so, the constant or variable in the scope has precedence over regular function declarations. Hence the identifier points to a unique definition, not allowing signature overload.
 
-See [[lambda functions]]
+See [[lambda functions]].
