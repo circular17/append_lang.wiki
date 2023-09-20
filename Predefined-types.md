@@ -33,7 +33,7 @@ The type `str` contains a sequence of Unicode characters. While strings are not 
 
 The void value `()` is the only possible value for the void type `()`. It can be used as parameter or return value to indicate that no value is expected.
 * `() greetings` calls the function `greetings` without parameter (a [[function call]] is always in second position)
-* `int -> ()` indicates the type for a function taking an int as parameter and returning nothing
+* `var f int -> ()` indicates the type for a function f taking an int as parameter and returning nothing
 
 ### Voidable type
 
@@ -53,12 +53,12 @@ A [[tuple]] is an aggregation of values, that has fixed length, is ordered and v
 * `("hello", 12.23)` is a tuple of type `str * float`
 
 Tuples can be deconstructed:
-* `def (x, y) = (3, 4)` will deconstruct the tuple `(3, 4)` so `x` will be equal to `3`
+* `let (x, y) = (3, 4)` will deconstruct the tuple `(3, 4)` so `x` will be equal to `3`
 
 ### List
 
 A [[list]] is a series of values of the same type, that has variable length and is ordered. It can be accessed by index:
-* `def a = [1, 2, 3]` defines a constant list of type `[int]`
+* `let a = [1, 2, 3]` defines a constant list of type `[int]`
 * `a[1] = 2` is true
 
 ### Linked list
@@ -84,12 +84,12 @@ A [[dictionary]] is a collection of unique keys associated with values. It is no
 A [[record]] is a collection of named values. A record has similar features as an object in object oriented programming, like properties and a constructor and a type name.
 
 Basic record example:
-* `def p1 = {| x: 4; y: 6 |}` defines a point of anonymous type `{| x int, y int |}` which can be abbreviated as `{| x/y int |}`
+* `let p1 = {| x: 4; y: 6 |}` defines a point of anonymous type `{| x int, y int |}` which can be abbreviated as `{| x/y int |}`
 * `var r = Rectangle {| x: 0, y: 0, width: 100, height: 100 |}` defines a variable rectangle of named type `Rectangle` that is considered different as the same record without this name
 
 Records can be [[deconstruction|deconstructed]]:
-* `def {| x |} = {| x: 4; y: 6 |}` will retrieve the value `x` from the record into the local constant `x`
-* `def {| x: horizontal |} = {| x: 4; y: 6 |}` will retrieve in the local constant `horizontal`
+* `let {| x |} = {| x: 4; y: 6 |}` will retrieve the value `x` from the record into the local constant `x`
+* `let {| x: horizontal |} = {| x: 4; y: 6 |}` will retrieve in the local constant `horizontal`
 
 ## Tagged value
 
