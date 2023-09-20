@@ -25,6 +25,15 @@ sub () "doProcess" do
 end
 ```
 
+Without an explicit `return` statement, the last instruction is the result of the function:
+```append
+fun () getNumber: int do
+    1
+    2
+    3
+end // result will be 3
+```
+
 Function can also override an operator.
 
 ## Function as constant or variable
