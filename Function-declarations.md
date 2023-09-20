@@ -41,6 +41,26 @@ Functions can also override an [[operator|Operators]]. For example to make the `
 fun str1 str "+" str2 str => str1 ++ str2
 ```
 
+## Error handling
+
+Errors are handled as union types returned by functions. When a result different from a success (`#done` or `#ok` tag) is not handled explicitly by the code, it will stop the execution of the function and be returned directly.
+
+This can be caught by a `when` block:
+```append
+// function "someStuff" without parameters, return void or an error
+fun () "someStuff": () | #err any | #notNecessary any do
+    // regular body of the function
+when
+    | #note @message -> resume // prevent a note from stopping the function
+    | #notNecessary @message -> "This processing is not necessary so we'll stop" print
+    | #warning @message -> {
+        "We have been warned but we will continue anyway: {message}" print
+        resume
+    }
+end
+```
+
+
 ## Function as constant or variable
 
 A function can be defined as a [[constant or variable|Constant and variable declarations]] using an expression.
