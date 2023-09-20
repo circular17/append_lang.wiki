@@ -1,29 +1,29 @@
-Composite types consist in collections, associations and tagged values.
+Composite types represent aggregated or organized data. They broadly encompass collections, associations, and tagged values.
 
 ## Summary
 
-A collection is a series of values of the same type. Here is a summary of all of them:
+A collection is a series of values while an association pairs keys with values. Below is an overview:
 
+**Collections**
 ```text
 Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
 -----------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
-Tuple        T*T           Yes       Yes         Yes         Yes        No        No       No
+Tuple        T*U           Yes       No          Yes         Yes        No        No       No
 List         [T]           Yes       Yes         No          Yes        No        No       No
 Linked list  ::T           Yes       No          Yes         No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
 Sequence     seq->T        No        No          No          No         No        No       Yes
 ```
 
-An association is similar to a collection, but with keys associated to values. Here is summary:
-
+**Associations**
 ```text
-Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
------------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
-Dictionary   dict{T->U}    No        Yes         No          Yes        No        Yes    No
-Record       {| a: U |}    No        No          Yes         No         No        Yes    Property
+Name        Syntax        Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
+----------  ------------  -------  ---------  -----------  ---------  ---------  ------  ---------
+Dictionary  dict{T->U}      No        Yes         No          Yes        No        Yes    No
+Record      {|a U, b V|}    No        No          Yes         No         No        Yes    Property
 ```
 
-In records, the keys are identifiers and each one can have a different value, so record values are accessible by index.
+Note: in records, keys are identifiers with potential varied types. Record values can be accessed by member name, not by index.
 
 ## Collections
 
