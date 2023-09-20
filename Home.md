@@ -1,11 +1,11 @@
 Welcome to the Append language wiki!
 
-[[Predefined types]]
+[[predefined types|Predefined types]]
 
-[[Variable and constant declarations]]
+[[variable and constant declarations|Variable and constant declarations]]
 
-[[Function declarations]]
+[[function declarations|Function declarations]]
 
-[[Lambda functions]]
+[[lambda functions|Lambda functions]]
 
-[[Type declarations]]
+[[type declarations|Type declarations]]
