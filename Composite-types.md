@@ -19,12 +19,19 @@ A [[linked list]] is similar to a list except it is built by joining the items w
 * `12::34::67::<>` is a linked list of type `::int` with 3 elements
 * `12::others` is linked list with tail `others`, another linked list for elements after the head `12`.
 
-### Sequence
+### Sequence
 
-A [[sequence]] is a lazy evaluated list. It can be expressed literally as a regular list:
-* `seq{1, 2, 3}` is a sequence that will enumerate the numbers from 1 to 3.
-
-Or they can be built using a `yield` instruction.
+A [[sequence]] is a lazy evaluated list. It can be expressed like a function. For example:
+```append
+seq n int "getNumbersSeq": int do
+    var i int = 0
+    while i < n {
+        yield i
+        i += 1
+    }
+end
+```
+Each value is provided by a `yield` instruction.
 
 ### Set
 
