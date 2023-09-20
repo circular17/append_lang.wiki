@@ -16,7 +16,7 @@ fun n int "factorial"
 ```
 Here the function is called recursively.
 
-More complex functions can have a body in a `do`...`end` block. Moreover they can override an operator:
+More complex functions can have a body in a `do`...`end` block:
 ```append
 sub () "doProcess" do
     () firstPart
@@ -25,12 +25,16 @@ sub () "doProcess" do
 end
 ```
 
+Function can also override an operator.
+
 ## Function as constant or variable
 
 A function can be defined as a constant or a variable using an expression.
 ```append
 let h = f >> g // h is the composition of f then g
-let double = :x => x*2 // double is defined by a lambda that returns the value multiplied by 2
+let double = :x => x*2 // doubles the value of x
 ```
+
+Though when doing so, the constant or variable in the scope has precedence and a unique definition, not allowing signature overload.
 
 See [[lambda functions]]
