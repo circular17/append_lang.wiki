@@ -1,6 +1,6 @@
 In Append, function declaration adopt the same word order as when they are called within expressions. The function itself is surrounded by double quotes to make it stand out.
 
-The lines begin with the kind of function: `fun` if it returns a value, `sub` (for subroutine) if it doesn't and finally `seq` if it is a lazy-evaluated [[sequence]].
+Here the term "function" is used as a general term that encompasses functions that return a value (`fun`), subroutines that do not return a value (`sub`) and lazy-evaluated [[sequences|Sequence]] (`seq`).
 
 ## Regular definition
 
@@ -34,7 +34,7 @@ fun () getNumber: int do
 end // result will be 3
 ```
 
-Function can also override an [[operator|Operators]]. For example to make the `+` operator return the concatenation of two strings:
+Functions can also override an [[operator|Operators]]. For example to make the `+` [[operator|Operators]] return the concatenation of two [[strings|String]]:
 ```append
 fun str1 str "+" str2 str => str1 ++ str2
 ```
