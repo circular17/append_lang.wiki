@@ -35,6 +35,6 @@ let h = f >> g // h is the composition of f then g
 let double = :x => x*2 // doubles the value of x
 ```
 
-Though when doing so, the constant or variable in the scope has precedence and a unique definition, not allowing signature overload.
+When doing so, the constant or variable in the scope has precedence over regular function declarations. Hence the identifier points to a unique definition, not allowing signature overload.
 
 See [[lambda functions]]
