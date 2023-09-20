@@ -2,6 +2,8 @@ In Append, function declaration adopt the same word order as when they are calle
 
 Here the term "function" is used as a general term that encompasses functions that return a value (`fun`), subroutines that do not return a value (`sub`) and lazy-evaluated [[sequences|Sequence]] (`seq`).
 
+As other identifiers, if the name of a function starts with `_` then it is private.
+
 ## Regular definition
 
 One-liner functions can be done by providing the result after an arrow `=>`:
