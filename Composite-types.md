@@ -1,3 +1,7 @@
+Composite types consists in collections, associations and tagged values.
+
+## Summary
+
 A collection is a series of values of the same type. Here is a summary of all of them:
 
 ```text
