@@ -2,8 +2,10 @@
 
 In Append, constants are immutable values, meaning once they are assigned a value, it cannot be changed. The [[keyword|Keywords]] `let` precedes a constant declaration.
 
+If the identifier given starts with `_` then the variable or constant is private.
+
 A constant is defined by a name, a type (optional) and a value:
-* `let pi = 3.14` has implicit type `float`.
+* `let _pi = 3.14` has implicit type `float` and is only visible inside the module.
 * `let x float = 10; y float = 7` defines x and y with explicit type `float` even if supplied values are `int`.
 * `let x/y/z = 0` defines the three identifiers `x`, `y` and `z` to be equal to `0`.
 * `let a = [1, 2, 3]` defines a constant list of integers.
