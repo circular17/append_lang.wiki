@@ -1,3 +1,28 @@
+A collection is a series of values of the same type. Here is a summary of all of them:
+
+```text
+Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
+-----------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
+Tuple        T*T           Yes       Yes         Yes         Yes        No        No       No
+List         [T]           Yes       Yes         No          Yes        No        No       No
+Linked list  ::T           Yes       No          Yes         No         Yes       No       No
+Set          set{T}        No        No          No          Yes        No        Yes      No
+Sequence     seq->T        No        No          No          No         No        No       Yes
+```
+
+An association is similar to a collection, but with keys associated to values. Here is summary:
+
+```text
+Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
+-----------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
+Dictionary   dict{T->U}    No        Yes         No          Yes        No        Yes    No
+Record       {| a: U |}    No        No          Yes         No         No        Yes    Property
+```
+
+In records, the keys are identifiers and each one can have a different value, so record values are accessible by index.
+
+## Collections
+
 ### Tuple
 
 A [[tuple]] is an aggregation of values, that has fixed length, is ordered and values are not named:
@@ -19,6 +44,12 @@ A [[linked list]] is similar to a list except it is built by joining the items w
 * `12::34::67::<>` is a linked list of type `::int` with 3 elements
 * `12::others` is linked list with tail `others`, another linked list for elements after the head `12`.
 
+### Set
+
+A [[set]] is a collection of unique values of the same type. It is not ordered and elements can be added or deleted:
+* `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`
+* `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`
+
 ### Sequence
 
 A [[sequence]] is a lazy evaluated list. It can be expressed like a [[function|Function declarations]]. For example:
@@ -33,11 +64,9 @@ end
 ```
 Each value is provided by a `yield` instruction.
 
-### Set
+All collections are compatible with the `seq` type because they can be enumerated.
 
-A [[set]] is a collection of unique values of the same type. It is not ordered and elements can be added or deleted:
-* `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`
-* `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`
+## Associations
 
 ### Dictionary
 
