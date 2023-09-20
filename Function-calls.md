@@ -12,8 +12,8 @@ The backpipe `\` allows for chaining function calls seamlessly:
 
 ## Functions with Multiple Parameters
 When a function requires two parameters, simply append the second parameter:
-* `mut myList add 12`: the `mut` keyword here denotes that `myList` will be modified.
+* `mut myList add 12`: the `mut` [[keyword|Keywords]] here denotes that `myList` will be modified.
 
 ## Asynchronous functions
-Append handles asynchronous functions gracefully. By default, they are awaited, ensuring synchronous behavior. However, if you wish to proceed without waiting, use the `defer` keyword:
+Append handles asynchronous functions gracefully. By default, they are awaited, ensuring synchronous behavior. However, if you wish to proceed without waiting, use the `defer` [[keyword|Keywords]]:
 * `"phonebook.txt" readFile defer` will return a promise rather than directly providing the file content.
