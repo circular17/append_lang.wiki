@@ -1,4 +1,4 @@
-Composite types consists in collections, associations and tagged values.
+Composite types consist in collections, associations and tagged values.
 
 ## Summary
 
