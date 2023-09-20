@@ -30,6 +30,7 @@
 * `defer` is a suffix to a function called to return the promise instead of the result.
 * `mut` is a prefix to a parameter to indicate its content is going to be changed by the function.
 * `return` returns to the caller (useful to exit in advance).
+* `yield` returns one value for the sequence and pause until next element is queried.
 
 ## Code blocks keywords
 
