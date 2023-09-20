@@ -81,15 +81,18 @@ A [[dictionary]] is a collection of unique keys associated with values. It is no
 
 ### Record
 
-A [[record]] is a collection of named values. A record has similar features as an object in object oriented programming, like properties and a constructor and a type name.
+A [[record]] represents a collection of named values. While they bear similarities to objects in object-oriented programming with attributes such as properties and constructors, records in Append have their distinctive characteristics. Records can either be anonymous or have a designated type name.
 
-Basic record example:
-* `let p1 = {| x: 4; y: 6 |}` defines a point of anonymous type `{| x int, y int |}` which can be abbreviated as `{| x/y int |}`
-* `var r = Rectangle {| x: 0, y: 0, width: 100, height: 100 |}` defines a variable rectangle of named type `Rectangle` that is considered different as the same record without this name
+**Basic Usage**: Create a point with an anonymous type.
+* `let p1 = {| x: 4, y: 6 |}` defines a point that assumes the type `{| x int, y int |}`, which can also be written as `{| x/y int |}`.
 
-Records can be [[deconstruction|deconstructed]]:
-* `let {| x |} = {| x: 4; y: 6 |}` will retrieve the value `x` from the record into the local constant `x`
-* `let {| x: horizontal |} = {| x: 4; y: 6 |}` will retrieve in the local constant `horizontal`
+**Named Records**: Naming a record gives it a unique identity.
+* `var r = Rectangle {| x: 0, y: 0, width: 100, height: 100 |}` defines a variable rectangle of the named type `Rectangle`. This name differentiates it from a similar anonymous record.
+
+**Deconstruction**: Records also support [[deconstruction]].
+
+* `let {| x |} = {| x: 4; y: 6 |}` extracts the specific value `x` from the record into a local constant `x`.
+* `let {| x: horizontal |} = {| x: 4; y: 6 |}` will renaming during deconstruction storing the value in a local constant `horizontal`.
 
 ## Tagged value
 
