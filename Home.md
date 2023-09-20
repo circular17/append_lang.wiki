@@ -1,4 +1,4 @@
-Welcome to the Append language wiki!
+Append is a programming language crafted on the core philosophy of appending actions directly to data, promoting a harmonious blend of functional and fluent design principles.
 
 [[Predefined types]]: the building blocks for data.
 
