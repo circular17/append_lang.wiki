@@ -47,6 +47,10 @@ let h = f >> g // h is the composition of f then g
 let double = :x => x*2 // doubles the value of x
 ```
 
-When doing so, the constant or variable in the scope has precedence over regular function declarations. Hence the identifier points to a unique definition, not allowing signature overload.
+When doing so, the constant or variable in the scope has precedence over regular function declarations. Hence the identifier points to a unique definition, not allowing signature overload. For example:
+```append
+let head = :s str => s[0]
+```
+The function head returns the first character of a string. But defining it like this will mask the `head` function that return the first element of a linked list.
 
 See [[lambda functions]].
