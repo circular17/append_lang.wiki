@@ -53,11 +53,11 @@ A [[set]] is a collection of unique values of the same type. It is not ordered a
 * `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`.
 * `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`.
 
-### Sequence
+### Sequence and enumerator
 
-A [[sequence]] is a lazy evaluated list. It can be expressed like a [[function|Function declarations]]. For example:
+A [[sequence]] is a lazy evaluated list. It can be expressed like a [[function|Function declarations]] that evaluates as an enumerator. For example:
 ```scala
-seq n int "getNumbersSeq": int do
+seq n int "getNumbersSeq": int do // indicate the element type: int
     var i int = 0
     while i < n {
         yield i
@@ -67,7 +67,21 @@ end
 ```
 Each value is provided by a `yield` instruction.
 
-All collections are compatible with the `seq` type because they can be enumerated.
+The actual result type of the sequence is an enumerator `enum->int`. An enumerator is a record with a `fetch` function that return the next value. Here is how the sequence would be implemented explicitly:
+```scala
+fun n int "getNumbersSeq": enum->int => {|
+    _i int = 0
+    state fun () "fetch" =>
+        _i < n ? {
+            let yieldValue = _i
+            _i += 1
+            return #ok yieldValue
+        } else
+            #done
+|}
+```
+
+All collections are compatible with the `enum` type because they can be enumerated.
 
 ## Associations
 
