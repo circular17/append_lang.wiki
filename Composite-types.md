@@ -55,9 +55,19 @@ A [[set]] is a collection of unique values of the same type. It is not ordered a
 
 ### Enumerator
 
-An [[enumerator]] is a lazy evaluated list. It can be expressed with the `seq` keyword like a [[function|Function declarations]] that yields the enumerated values. For example:
+An [[enumerator]] is a lazy evaluated list. It can only be traversed once.
+
+Ranges are provided as a way of producing usual ones:
+* `0..=10` is the range from 0 to 10 included
+* `0..<10` is the range from 0 to 10 excluded (up to 9)
+* `20..>=10` is the range from 20 down to 10 included
+* `20..>10` is the range from 20 down to 10 excluded (down to 11)
+* `10+..5` is the range from 10 with 5 elements (up to 14)
+* `10-..5` is the range from 10 descending with 5 elements (down to 6)
+
+An enumerator can also be expressed with the `enum` keyword like a [[function|Function declarations]] that yields the values. For example:
 ```scala
-seq n int "getNumbersSeq": int do // indicate the element type: int
+enum n int "getNumbersSeq": int do // indicate the element type: int
     var i int = 0
     while i < n {
         yield i // provide a value
@@ -66,7 +76,7 @@ seq n int "getNumbersSeq": int do // indicate the element type: int
 end
 ```
 
-The actual result type of this function is an enumerator `enum->int`. An enumerator is a record with a `fetch` function that return the next value. Here is how it would be implemented explicitly:
+The actual result type of this function is an enumerator `enum->int`. It is a record with a `fetch` function that return the next value. Here is how it would be implemented explicitly:
 ```scala
 fun n int "getNumbersSeq": enum->int => {|
     _i int = 0
