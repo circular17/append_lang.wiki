@@ -12,7 +12,7 @@ Tuple        T*U           Yes       No          Yes         Yes        No      
 List         [T]           Yes       Yes         No          Yes        No        No       No
 Linked list  ::T           Yes       No          No          No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
-Sequence     seq->T        No        No          No          No         No        No       Yes
+Enumerator   enum->T       No        No          No          No         No        No       Yes
 ```
 
 **Associations**
@@ -53,21 +53,20 @@ A [[set]] is a collection of unique values of the same type. It is not ordered a
 * `{1, 3, 2}` is the same as `{1, 2, 3}` and is of type `set{int}`.
 * `{1, 2} {+} {2, 3}` will result to `{1, 2, 3}`.
 
-### Sequence and enumerator
+### Enumerator
 
-A [[sequence]] is a lazy evaluated list. It can be expressed like a [[function|Function declarations]] that evaluates as an enumerator. For example:
+An [[enumerator]] is a lazy evaluated list. It can be expressed with the `seq` keyword like a [[function|Function declarations]] that yields the enumerated values. For example:
 ```scala
 seq n int "getNumbersSeq": int do // indicate the element type: int
     var i int = 0
     while i < n {
-        yield i
+        yield i // provide a value
         i += 1
     }
 end
 ```
-Each value is provided by a `yield` instruction.
 
-The actual result type of the sequence is an enumerator `enum->int`. An enumerator is a record with a `fetch` function that return the next value. Here is how the sequence would be implemented explicitly:
+The actual result type of this function is an enumerator `enum->int`. An enumerator is a record with a `fetch` function that return the next value. Here is how it would be implemented explicitly:
 ```scala
 fun n int "getNumbersSeq": enum->int => {|
     _i int = 0
