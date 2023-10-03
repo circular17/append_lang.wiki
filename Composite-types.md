@@ -57,7 +57,7 @@ A [[set]] is a collection of unique values of the same type. It is not ordered a
 
 An [[enumerator]] is a lazy evaluated list. It can only be traversed once. It is represented by two generics types `T-Enum` and `T-AsyncEnum` where T is the type for enumerated items.
 
-[[Ranges]] are provided as a way of producing usual enumerators, like `0..<10` for the range from 0 to 10 excluded.
+[[Ranges|Range]] are provided as a way of producing usual enumerators, like `0..<10` for the range from 0 to 10 excluded.
 
 An enumerator can also be expressed with the `enum` keyword like a [[function|Function declarations]] that yields the values. For example:
 ```scala
