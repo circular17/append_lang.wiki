@@ -7,7 +7,7 @@ It is possible to clone the record and:
 * Remove one member: `myPoint <| !y` will give the record `{| x: 3.0 |}`
 
 To define a named record type, introduce type with the `record` [[keyword|Keywords]] and instance with `new`:
-```
+```scala
 record PointF {| x/y float |}
 
 // usage with "new" keyword
@@ -19,7 +19,7 @@ let justX = p1 <| !y
 ```
 
 It is possible to define a generic type by prefixing the generic parameter and a dash:
-```
+```scala
 record @T-Point {| x T, y T |}
 var p2 = new int-Point {| x:2, y: 3 |}
 ```
