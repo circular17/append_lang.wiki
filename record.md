@@ -6,7 +6,7 @@ It is possible to clone the record and:
 * Modify one member: `myPoint <| x: 4.0` will give the record `{| x: 4.0, y: 45.4 |}`
 * Remove one member: `myPoint <| !y` will give the record `{| x: 3.0 |}`
 
-To define a named record type:
+To define a named record type, introduce type with the `record` [[keyword|Keywords]] and instance with `new`:
 ```
 record PointF {| x/y float |}
 
