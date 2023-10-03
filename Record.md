@@ -23,3 +23,8 @@ It is possible to define a generic type by prefixing the generic parameter and a
 record @T-Point {| x T, y T |}
 var p2 = new int-Point {| x:2, y: 3 |}
 ```
+
+To inherit from another record, one can use the splat operator `...`:
+```scala
+record @T-Point3 {| ...T-Point, z T |}
+```
