@@ -18,13 +18,13 @@ let p1 = new PointF {| x: 3.0, y: 45.4 |}
 let justX = p1 <| !y
 ```
 
-It is possible to define a generic type by prefixing the generic parameter and a dash:
+It is possible to define a generic type by prefixing the generic parameter and a dash.
 ```scala
-record @T-Point {| x T, y T |}
+record T-Point {| x T, y T |}
 var p2 = new int-Point {| x:2, y: 3 |}
 ```
 
 To inherit from another record, one can use the splat operator `...`:
 ```scala
-record @T-Point3 {| ...T-Point, z T |}
+record T-Point3 {| ...T-Point, z T |}
 ```
