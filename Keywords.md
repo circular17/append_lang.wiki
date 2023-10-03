@@ -4,14 +4,15 @@
 * `var` introduces a [[variable|Variable and constant declarations]]. It can be used within a record.
 * `fun` introduces a [[function|Function declarations]] with a return value.
 * `sub` introduces a [[subroutine|Function declarations]] i.e. a function without return value.
+* `enum` introduces an [[enumerator|Enumerator]] function or lambda.
 * `type` introduces a [[type|Type declarations]].
+* `record` introduces a named [[record]] type.
 
 ## Type keywords
 
 * `any` represents any type.
 * `set` prefixes a [[set]] of value, or introduces the setter of a property within a record.
 * `dict` prefixes a [[dictionary]].
-* `seq` prefixes a [[sequence]].
 * `yes` and `no` are the two possible boolean values.
 
 ## Record keywords
@@ -49,3 +50,4 @@
 * `else` is for the alternative in the ternary expression: ...`?` ... `else` ...
 * `case` introduces an inline case statement as the `|` symbol on a next line would.
 * `other` handles all remaining cases in a case statement.
+* `by` allows to specify a step for a range
