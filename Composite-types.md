@@ -103,7 +103,7 @@ A [[record]] represents a collection of named values. While they bear similariti
 * `let p1 = {| x: 4, y: 6 |}` defines a point that assumes the type `{| x int, y int |}`, which can also be written as `{| x/y int |}`.
 
 **Named Records**: Naming a record gives it a unique identity.
-* `var r = Rectangle {| x: 0, y: 0, width: 100, height: 100 |}` defines a variable rectangle of the named type `Rectangle`. This name differentiates it from a similar anonymous record.
+* `var r = new Rectangle {| x: 0, y: 0, width: 100, height: 100 |}` defines a variable rectangle of the named type `Rectangle`. This name differentiates it from a similar anonymous record. The [[record|Record]] type must be defined using the `record` keyword. 
 
 **Deconstruction**: Records also support [[deconstruction]].
 
