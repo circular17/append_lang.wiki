@@ -24,7 +24,8 @@ record T-Point {| x T, y T |}
 var p2 = new int-Point {| x:2, y: 3 |}
 ```
 
-To inherit from another record, one can use the splat operator `...`:
+To inherit from another record, one can use the splat operator `...`. It is possible to combine multiple types:
 ```scala
-record T-Point3 {| ...T-Point, z T |}
+record T-Altitude {| z T |}
+record T-Point3 {| ...T-Point, ...T-Altitude |}
 ```
