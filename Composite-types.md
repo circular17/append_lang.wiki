@@ -12,7 +12,7 @@ Tuple        T*U           Yes       No          Yes         Yes        No      
 List         [T]           Yes       Yes         No          Yes        No        No       No
 Linked list  ::T           Yes       No          No          No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
-Enumerator   enum->T       No        No          No          No         No        No       Yes
+Enumerator   T-Enum        No        No          No          No         No        No       Yes
 ```
 
 **Associations**
@@ -55,7 +55,7 @@ A [[set]] is a collection of unique values of the same type. It is not ordered a
 
 ### Enumerator
 
-An [[enumerator]] is a lazy evaluated list. It can only be traversed once.
+An [[enumerator]] is a lazy evaluated list. It can only be traversed once. It is represented by two generics types `T-Enum` and `T-AsyncEnum` where T is the type for enumerated items.
 
 Ranges are provided as a way of producing usual ones:
 * `0..=10` is the range from 0 to 10 included
@@ -76,9 +76,9 @@ enum n int "getNumbersSeq": int do // indicate the element type: int
 end
 ```
 
-The actual result type of this function is an enumerator `enum->int`. It is a record with a `fetch` function that return the next value. Here is how it would be implemented explicitly:
+The actual result type of this function is an enumerator `int-Enum`. It is a record with a `fetch` function that return the next value. Here is how it would be implemented explicitly:
 ```scala
-fun n int "getNumbersSeq": enum->int => {|
+fun n int "getNumbersSeq": int-Enum => {|
     _i int = 0
     state fun () "fetch" =>
         _i < n ? {
@@ -90,7 +90,7 @@ fun n int "getNumbersSeq": enum->int => {|
 |}
 ```
 
-All collections are compatible with the `enum` type because they can be enumerated.
+All collections are compatible with the `Enum`/`AsyncEnum` type because they can be enumerated.
 
 ## Associations
 
