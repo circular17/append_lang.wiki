@@ -43,7 +43,7 @@ Most composite types support [[concatenation]] operator `++` except the [[tagged
 
 ### Optional type
 
-A [[optional type|Optional type]] is the union of the #ok and of the #none type. It can be expressed by putting `?` suffix:
+A [[optional type|Optional type]] is the union of the `#ok` and of the `#none` type. It can be expressed by putting `?` suffix:
 * `int?` is the same as the type `#ok int | #none` and indicates either a number or void
 * `str?` is either `#none`, the empty string `""` or a non empty string
 * `name ?? "noname"` will [[coalesce|Coalescing operator]] to the value `"noname"` if `name` is `#none` and otherwise will equal the value after `#ok`. For example `#ok 12 ?? 0` will give `12`. 
