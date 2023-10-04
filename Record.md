@@ -6,12 +6,12 @@ It is possible to clone the record and:
 * Modify one member: `myPoint <| x: 4.0` will give the record `{| x: 4.0, y: 45.4 |}`
 * Remove one member: `myPoint <| !y` will give the record `{| x: 3.0 |}`
 
-To define a named record type, introduce type with the `record` [[keyword|Keywords]] and instance with `new`:
+To define a named record type, introduce type with the `type` [[keyword|Keywords]]:
 ```scala
-record PointF {| x/y float |}
+type pointF {| x/y float |}
 
-// usage with "new" keyword
-let p1 = new PointF {| x: 3.0, y: 45.4 |}
+// usage with hashtag
+let p1 = #pointF {| x: 3.0, y: 45.4 |}
 
 // it is impossible to remove a member from a named record,
 // so the next line will trigger a compiler error
@@ -20,12 +20,12 @@ let justX = p1 <| !y
 
 It is possible to define a generic type by prefixing the generic parameter and a dash.
 ```scala
-record T-Point {| x T, y T |}
-var p2 = new int-Point {| x:2, y: 3 |}
+type T-point {| x T, y T |}
+var p2 = #int-point {| x:2, y: 3 |}
 ```
 
 To inherit from another record, one can use the splat operator `...`. It is possible to combine multiple types:
 ```scala
-record T-Altitude {| z T |}
-record T-Point3 {| ...T-Point, ...T-Altitude |}
+type T-altitude {| z T |}
+type T-point3 {| ...T-point, ...T-altitude |}
 ```
