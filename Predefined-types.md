@@ -37,7 +37,7 @@ The void value `()` is the only possible value for the void type `()`. It can be
 
 ## Composite types
 
-Types can be combined into [[composite types]]: [[tuple]], [[list]], [[sequence]], [[linked list]], [[set]], [[dictionary]], [[record]] and [[tagged value]].
+Types can be combined into [[composite types]]: [[tuple]], [[list]], [[enumerator]], [[linked list]], [[set]], [[dictionary]], [[record]] and [[tagged value]].
 
 Most composite types support [[concatenation]] operator `++` except the [[tagged value]].
 
