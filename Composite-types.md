@@ -12,7 +12,7 @@ Tuple        T*U           Yes       No          Yes         Yes        No      
 List         [T]           Yes       Yes         No          Yes        No        No       No
 Linked list  ::T           Yes       No          No          No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
-Enumerator   T-Enum        No        No          No          No         No        No       Yes
+Enumerator   T-enum        No        No          No          No         No        No       Yes
 ```
 
 **Associations**
