@@ -5,8 +5,8 @@
 * `fun` introduces a [[function|Function declarations]] with a return value.
 * `sub` introduces a [[subroutine|Function declarations]] i.e. a function without return value.
 * `enum` introduces an [[enumerator|Enumerator]] function or lambda.
-* `type` introduces a [[type|Type declarations]].
-* `record` introduces a named [[record]] type.
+* `type` introduces a named [[type|Type declarations]].
+* `alias` introduces a [[type alias|Alias declarations]].
 
 ## Type keywords
 
