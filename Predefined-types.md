@@ -35,15 +35,15 @@ The void value `()` is the only possible value for the void type `()`. It can be
 * `() greetings` calls the function `greetings` without parameter (a [[function call|Function calls]] is always in second position)
 * `var f int -> ()` indicates the type for a function f taking an int as parameter and returning nothing
 
+## Composite types
+
+Types can be combined into [[composite types]]: [[tuple]], [[list]], [[sequence]], [[linked list]], [[set]], [[dictionary]], [[record]] and [[tagged value]].
+
+Most composite types support [[concatenation]] operator `++` except the [[tagged value]].
+
 ### Optional type
 
 A [[optional type|Optional type]] is the union of the #ok and of the #none type. It can be expressed by putting `?` suffix:
 * `int?` is the same as the type `#ok int | #none` and indicates either a number or void
 * `str?` is either `#none`, the empty string `""` or a non empty string
 * `name ?? "noname"` will [[coalesce|Coalescing operator]] to the value `"noname"` if `name` is `#none` and otherwise will equal the value after `#ok`. For example `#ok 12 ?? 0` will give `12`. 
-
-## Composite types
-
-Types can be combined into [[composite types]]: [[tuple]], [[list]], [[sequence]], [[linked list]], [[set]], [[dictionary]], [[record]] and [[tagged value]].
-
-Most composite types support [[concatenation]] operator `++` except the [[tagged value]].
