@@ -57,7 +57,7 @@ The `iter` keyword introduces a potentially infinite loop. It doesn't repeat unl
 ```scala
 var myEnum int-enum = 5 getNumbersEnum
 iter () myEnum.fetch
-    | #ok @i -> { "Number {i}" print. next }
-    --> break // this is redundant
+| #ok @i -> { "Number {i}" print. next }
+--> break // this is redundant
 () myEnum.close
 ```
