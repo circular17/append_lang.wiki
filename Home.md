@@ -8,6 +8,8 @@ Append is a programming language crafted on the core philosophy of appending act
 
 [[Variable and constant declarations]]: how to introduce data.
 
+[[Flow control]]: how to branch and loop
+
 [[Function calls]]: how to call functions using the Append fluent style.
 
 [[Function declarations]]: how to define functions.
