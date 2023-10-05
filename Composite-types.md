@@ -10,7 +10,7 @@ Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  
 -----------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
 Tuple        T*U           Yes       No          Yes         Yes        No        No       No
 List         [T]           Yes       Yes         No          Yes        No        No       No
-Linked list  ::T           Yes       No          No          No         Yes       No       No
+Linked list  T<>           Yes       No          No          No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
 Enumerator   T-enum        No        No          No          No         No        No       Yes
 ```
@@ -44,7 +44,7 @@ A [[list]] is a series of values of the same type, that has variable length and 
 ### Linked list
 
 A [[linked list]] is similar to a list except it is built by joining the items with `::` operator and ending with the empty linked list `<>`:
-* `12::34::67::<>` is a linked list of type `::int` with 3 elements.
+* `12::34::67::<>` is a linked list of type `int<>` with 3 elements.
 * `12::others` is linked list with tail `others`, another linked list for elements after the head `12`.
 
 ### Set
