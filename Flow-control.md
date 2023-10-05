@@ -61,3 +61,14 @@ iter () myEnum.fetch
 --> break // this is redundant
 () myEnum.close
 ```
+
+The `while` loop introduces a conditional loop. It repeats until the condition is false or that the `break` keyword is used.
+```scala
+// enumerate the lines of a file
+enum filename "getLines": str with io do
+    var file = filename io.openFile
+    while file !eof
+        yield file readLine
+    file close
+end
+```
