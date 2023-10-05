@@ -48,6 +48,4 @@
 * `xor` is the exclusive or.
 * `in` checks if an element is within a collection.
 * `else` is for the alternative in the ternary expression: ...`?` ... `else` ...
-* `case` introduces an inline case statement as the `|` symbol on a next line would.
-* `other` handles all remaining cases in a case statement.
 * `by` allows to specify a step for a range
