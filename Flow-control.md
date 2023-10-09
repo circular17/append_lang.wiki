@@ -44,7 +44,7 @@ When the data is enumerable, one can use the `for` [[keyword|Keywords]] to loop 
 
 // compute a sum and handle errors with pattern matching.
 // here the item given by the enumerator is matched to handle errors.
-fun a T-enum "sum": T | err do
+fun<T> a T-enum "sum": T | err do
     var result = #T 0
     a for
     | #ok @x -> result += x
