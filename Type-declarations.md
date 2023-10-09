@@ -8,7 +8,7 @@ var u = #vec2 (12.5, 8) // sets a new variable of type vec2 with its values
 
 Generics are defined with the generic parameters and dash as a prefix:
 ```scala
-type T-vec3 T^3 // defines vec3 to be a tuple of three values of some type T
+type<T> vec3 T^3 // defines vec3 to be a tuple of three values of some type T
 var v = #int-vec3 (1, 2, 3)
 ```
 
