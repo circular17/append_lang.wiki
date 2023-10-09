@@ -48,7 +48,7 @@ Errors are handled as union types returned by functions. When a result different
 This can be caught by a `when` block:
 ```scala
 // function "someStuff" without parameters, return void or an error
-fun () "someStuff": () | #err any | #notNecessary any do
+fun () "someStuff": done | any-err | any-notNecessary do
     // regular body of the function
 when
     | #note @message -> resume // prevent a note from stopping the function
