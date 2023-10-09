@@ -2,4 +2,7 @@ An alias is a name that is defined to be a type expression, but the name is not 
 ```scala
 alias handle = int
 var windowHandle handle = 0 // windowHandle variable will simply be of type int
+
+alias T-list = [T]
+var a T-list // a will be of type [T]
 ```
