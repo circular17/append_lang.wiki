@@ -37,10 +37,16 @@
 
 * `do` starts a code block. Alternatively a function result can be defined with an arrow `=>` and an inline block is within braces `{`...`}`.
 * `end` ends a code block.
-* `while` introduces a conditional loop.
 * `wise` after a variable introduce a [[wise block]] where the variable members are directly accessible.
 * `when` introduces the error matching block.
 * `resume` instructs to resume execution after an error.
+
+## Loop keywords
+* `while` introduces a conditional loop.
+* `iter` introduces a potentially infinite loop if `next` is used
+* `for` introduces a loop on the elements of the value to its left
+* `break` exits current loop
+* `next` skip loop iteration
 
 ## Operator-like keywords
 
