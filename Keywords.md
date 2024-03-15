@@ -43,8 +43,8 @@
 
 ## Loop keywords
 * `while` introduces a conditional loop.
-* `iter` introduces a potentially infinite loop if `next` is used
-* `for` introduces a loop on the elements of the value to its left
+* `repeat` repeats while the `next` instruction is encountered
+* `each` introduces a loop on the elements of the value to its left
 * `break` exits current loop
 * `next` skip loop iteration
 
