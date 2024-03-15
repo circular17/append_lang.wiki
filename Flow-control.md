@@ -35,28 +35,28 @@ end
 
 Within loops, the keywords `next` and `break` can be used to get to next iteration or stop the loop.
 
-When the data is enumerable, one can use the `for` [[keyword|Keywords]] to loop over the values. It will loop until the end of the data is reached or if a `break` or `return` instruction is encountered.
+When the data is enumerable, one can use the `each` [[keyword|Keywords]] to loop over the values. It will loop until the end of the data is reached or if a `break` or `return` instruction is encountered.
 ```scala
 // here the variable @n is the loop variable.
 // suppose no error will happen when enumerating.
-0 ..= 9 for @n
+0 ..= 9 each @n
     "n = {$n}" print
 
 // compute a sum and handle errors with pattern matching.
 // here the item given by the enumerator is matched to handle errors.
 fun<T> a T-enum "sum": T | err do
     var result = #T 0
-    a for
+    a each
     | #ok @x -> result += x
     | #err @e -> return e
     result
 end
 ```
 
-The `iter` keyword introduces a potentially infinite loop. It doesn't repeat unless the `next` keyword is used.
+The `repeat` keyword introduces a potentially infinite loop. It doesn't repeat unless the `next` keyword is used.
 ```scala
 var myEnum int-enum = 5 getNumbersEnum
-iter () myEnum.fetch
+repeat () myEnum.fetch
 | #ok @i -> { "Number {i}" print. next }
 --> break // this is redundant
 () myEnum.close
