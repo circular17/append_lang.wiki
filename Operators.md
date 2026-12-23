@@ -5,7 +5,7 @@ From the strongest to the weakest:
 | Operators | |
 |---|---|
 | `-a` `!a` | opposite |
-| `a f b; c` | [[function calls|Function calls]] |
+| `a f b; c` | [function calls](https://github.com/circular17/append_lang/wiki/Function-calls) |
 | `*` `/` `%` | |
 | `+` `-` | |
 | `++` | joins strings |
@@ -15,7 +15,7 @@ From the strongest to the weakest:
 | `not` | |
 | `\` | pipe |
 | `? else` | condition |
-| <code>&#124; -></code> | [[pattern matching|Pattern matching]] |
+| <code>&#124; -></code> | [pattern matching](https://github.com/circular17/append_lang/wiki/Pattern-matching) |
 | `:=` `+=` `-=` `*=` `/=` `%=` `++=` `&=` | assignments |
 
 The length of a negation tells how far it applies: `!` sticks to the next value or function, `not` applies to everything after it.

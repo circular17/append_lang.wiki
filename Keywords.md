@@ -4,17 +4,17 @@ Append tries to have few reserved words: **symbols to calculate, words to struct
 
 | Keyword | |
 |---|---|
-| `type` | introduces a [[type|Type declarations]] |
-| `func` | introduces a [[function|Function declarations]] |
-| `var` | introduces a [[variable|Variable and constant declarations]] |
+| `type` | introduces a [type](https://github.com/circular17/append_lang/wiki/Type-declarations) |
+| `func` | introduces a [function](https://github.com/circular17/append_lang/wiki/Function-declarations) |
+| `var` | introduces a [variable](https://github.com/circular17/append_lang/wiki/Variable-and-constant-declarations) |
 | `else` | alternative of a condition: `a ? b else c` |
-| `loop` | [[repeats|Flow control]] while a condition is true, or until `break` |
+| `loop` | [repeats](https://github.com/circular17/append_lang/wiki/Flow-control) while a condition is true, or until `break` |
 | `break` | exits the current loop |
 | `next` | goes to the next iteration of the loop |
 | `return` | returns to the caller |
-| `require` | takes a value or [[leaves the function|Missing values and errors]] |
+| `require` | takes a value or [leaves the function](https://github.com/circular17/append_lang/wiki/Missing-values-and-errors) |
 | `yes`, `no` | the two values of `bool` |
-| `or`, `xor`, `not` | [[logic|Operators]] |
+| `or`, `xor`, `not` | [logic](https://github.com/circular17/append_lang/wiki/Operators) |
 
 ## 💡 Ideas
 
