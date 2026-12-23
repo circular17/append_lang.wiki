@@ -1,17 +1,46 @@
 Append is a programming language crafted on the core philosophy of appending actions directly to data, promoting a harmonious blend of functional and fluent design principles.
 
-[[Predefined types]]: the building blocks for data.
+## How to read this wiki
 
-[[Keywords]] and [[operators|Operators]]: building blocks of the language.
+Each page separates two things:
 
-[[Type declarations]]: to create new types.
+* ✅ **Available**: works today in the virtual machine. The exact reference is [SPEC.md](https://github.com/circular17/append_lang/blob/main/SPEC.md).
+* 💡 **Ideas**: hypotheses for the future. Nothing is decided, neither the feature nor its syntax. Examples may use notations that need to be adapted to the current syntax.
 
-[[Variable and constant declarations]]: how to introduce data.
+## Pages
 
-[[Flow control]]: how to branch and loop
+| Page | ✅ Available | 💡 Ideas |
+|---|---|---|
+| [[Predefined types]] | `int`, `float`, `bool`, `string`, `void` | integers without limit |
+| [[Variable and constant declarations]] | `var` | `let`, private names, several names at once |
+| [[Operators]] | arithmetic, comparison, logic, `++` | sets, composition, exponentiation, bits |
+| [[Function calls]] | `a f b; c`, pipe `\`, `!f` | `mut`, `defer` |
+| [[Function declarations]] | `func`, nested functions | `sub`, `async`, effects, error blocks |
+| [[Lambda functions]] | | everything |
+| [[Flow control]] | `? else`, `loop`, `break`, `next` | `each`, `wise` |
+| [[Pattern matching]] | `\| pattern -> ...` | records and lists |
+| [[Type declarations]] | types with tags | tuples, generics |
+| [[Missing values and errors]] | `int?`, `int!`, `fill`, `recover`, `require` | `when` block, `resume` |
+| [[Alias declarations]] | | everything |
+| [[Composite types]] | | tuples, lists, sets, dictionaries, enumerators |
+| [[Record]] | | everything |
+| [[Range]] | | everything |
+| [[Keywords]] | reserved words of today | words considered |
+| [[Translation]] | | writing programs in any language |
 
-[[Function calls]]: how to call functions using the Append fluent style.
+## What changed since the first ideas
 
-[[Function declarations]]: how to define functions.
-
-[[Lambda functions]]: functions can also be embedded in expressions for functional style.
+| First idea | Now |
+|---|---|
+| `n int` | `n: int` |
+| `fun`, `sub` | `func` |
+| `"name"` around the name of a function | `'name'` |
+| `do ... end` | `{ ... }` |
+| `while`, `repeat` | `condition loop { ... }`, `loop { ... }` |
+| `-->` or `other` for the default case | `\| _ ->` |
+| `str` | `string` |
+| `yes and no` | `yes & no` |
+| `x ?? 0` | `x \ fill 0` or `x \ recover 0` |
+| `#done` | `#ok` without value |
+| errors returned automatically | `x \ require` |
+| `$n` for a variable | `n` |

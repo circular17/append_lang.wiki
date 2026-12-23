@@ -1,3 +1,5 @@
+💡 This page only contains ideas. The examples need to be adapted to the current syntax.
+
 A range is a sequence, typically of integers, either ascending, from a lower bound to an upper bound, or descending.
 
 * `0..=10` is the range from 0 to 10 included

@@ -1,78 +1,61 @@
-In Append, function declaration adopt the same word order as when they are called within expressions. The function itself is surrounded by double quotes to make it stand out.
+In Append, function declarations adopt the same word order as when they are called within expressions. The name of the function is surrounded by single quotes to make it stand out.
 
-Here the term "function" is used as a general term that encompasses functions that return a value (`fun`), subroutines that do not return a value (`sub`) and lazy-evaluated [[sequences|Sequence]] (`seq`).
+## ✅ Available
 
-As other identifiers, if the name of a function starts with `_` then it is private.
+One-liner functions provide the result after an arrow `=>`. More complex functions have a body in braces, and the last instruction is the result.
 
-## Regular definition
-
-One-liner functions can be done by providing the result after an arrow `=>`:
-* `fun x "sqr" => x * x` will compute the square of `x`
-
-The type of a parameter can be specified just after it and the parameters can be [[matched|Pattern matching]]:
 ```scala
-fun n int "factorial"
-    | < 0 -> #err "Expecting positive number"
-    | 0, 1 -> 1
-    other n * ((n - 1) factorial)
-```
-Here the function is called recursively.
+func x: int 'sqr' => x * x
 
-More complex functions can have a body in a `do`...`end` block:
-```scala
-sub () "doProcess" do
-    () firstPart
-    () secondPart
-    () thirdPart
-end
+func a: int 'clamp' low: int; high: int -> int {
+  a < low ? return low
+  a > high ? return high
+  a
+}
+
+func () 'answer' => 42
+
+3 sqr \ clamp 0; 5 \ print
+() answer \ print
 ```
 
-Without an explicit `return` statement, the last instruction is the result of the function:
+The return type can be left out, except if the function is called before the end of its definition, in particular when it is recursive.
+
+The first parameter can be directly [[matched|Pattern matching]]:
+
 ```scala
-fun () "getNumber" -> int do
-    1
-    2
-    3
-end // result will be 3
+func n: int 'factorial' -> int!
+  | < 0 -> #err "Expecting positive number"
+  | 0, 1 -> 1
+  | _ -> n * ((n - 1) factorial \ require)
+
+5 factorial \ print
+-5 factorial \ print
 ```
 
-Functions can also override an [[operator|Operators]]. For example to make the `+` [[operator|Operators]] return the concatenation of two [[strings|String]]:
+Functions can also define an [[operator|Operators]] for other types:
+
 ```scala
-fun str1 str "+" str2 str => str1 ++ str2
+type point = #point x: int; y: int
+func a: point '+' b: point -> point
+  | #point @ax; @ay -> (b | #point @bx; @by -> #point (ax + bx); (ay + by))
+
+(#point 1; 2) + (#point 3; 4) \ print
 ```
 
-## Error handling
+Functions can be defined inside other functions, and use their variables. Several functions can have the same name with different types of parameters.
 
-Errors are handled as union types returned by functions. When a result different from a success (`#done` or `#ok` tag) is not handled explicitly by the code, it will stop the execution of the function and be returned directly.
+See also [[missing values and errors|Missing values and errors]].
 
-This can be caught by a `when` block:
-```scala
-// function "someStuff" without parameters, return void or an error
-fun () "someStuff" -> done | any-err | any-notNecessary do
-    // regular body of the function
-when
-    | #note @message -> resume // prevent a note from stopping the function
-    | #notNecessary @message -> "Processing is unnecessary so lets stop" print
-    | #warning @message -> {
-        "We have been warned but we will continue anyway: {message}" print
-        resume
-    }
-end
-```
+## 💡 Ideas
 
-
-## Function as constant or variable
-
-A function can be defined as a [[constant or variable|Constant and variable declarations]] using an expression.
-```scala
-let h = f >> g // h is the composition of f then g
-let double = :x => x*2 // doubles the value of x
-```
-
-When doing so, the constant or variable in the scope has precedence over regular function declarations. Hence the identifier points to a unique definition, not allowing signature overload. For example:
-```scala
-let head = :s str => s[0]
-```
-The function head returns the first character of a string. But defining it like this will mask the `head` function that return the first element of a linked list.
-
-See [[lambda functions]].
+* A keyword `sub` for subroutines that do not return a value, and `enum` or `seq` for lazy-evaluated sequences (see [[composite types|Composite types]]).
+* `async` before a function, `global` to make it accessible outside of its module without importing it.
+* A name starting with `_` would be private.
+* Effects, specified after `with`, to know what a function can do:
+  ```text
+  do with JSConsole
+      "Hello" print
+  end
+  ```
+* Functions as values: see [[lambda functions|Lambda functions]].
