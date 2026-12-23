@@ -17,14 +17,15 @@ Each page separates two things:
 | [[Function calls]] | `a f b; c`, pipe `\`, `!f` | `mut`, `defer` |
 | [[Function declarations]] | `func`, nested functions | `sub`, `async`, effects, error blocks |
 | [[Lambda functions]] | | everything |
-| [[Flow control]] | `? else`, `loop`, `break`, `next` | `each`, `wise` |
+| [[Flow control]] | `? else`, `loop`, `break`, `next` | `wise`, `repeat` |
 | [[Pattern matching]] | `\| pattern -> ...` | records and lists |
 | [[Type declarations]] | types with tags | tuples, generics |
 | [[Missing values and errors]] | `int?`, `int!`, `fill`, `recover`, `require` | `when` block, `resume` |
 | [[Alias declarations]] | | everything |
-| [[Composite types]] | | tuples, lists, sets, dictionaries, enumerators |
+| [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at` | constant lists, transforming, sorting |
+| [[Range]] | `1..=10`, `0..<10` | steps, descending ranges |
+| [[Composite types]] | | tuples, sets, dictionaries, enumerators |
 | [[Record]] | | everything |
-| [[Range]] | | everything |
 | [[Keywords]] | reserved words of today | words considered |
 | [[Translation]] | | writing programs in any language |
 
@@ -37,6 +38,7 @@ Each page separates two things:
 | `"name"` around the name of a function | `'name'` |
 | `do ... end` | `{ ... }` |
 | `while`, `repeat` | `condition loop { ... }`, `loop { ... }` |
+| `a each @x` | `a loop @x` |
 | `-->` or `other` for the default case | `\| _ ->` |
 | `str` | `string` |
 | `yes and no` | `yes & no` |

@@ -8,7 +8,8 @@ From the strongest to the weakest:
 | `a f b; c` | [function calls](https://github.com/circular17/append_lang/wiki/Function-calls) |
 | `*` `/` `%` | |
 | `+` `-` | |
-| `++` | joins strings |
+| `..=` `..<` | [ranges](https://github.com/circular17/append_lang/wiki/Range) |
+| `++` | joins strings or lists |
 | `<` `<=` `=` `!=` `>=` `>` | comparisons |
 | `&` | logical and |
 | `or` `xor` | |
@@ -44,7 +45,7 @@ Operators can be defined for other types with a [[function|Function declarations
 
 ### Set operators
 
-Those operators could be applied to sets and to types that are convertible to sets like lists and sequences (see [[composite types|Composite types]]). They ignore duplicates.
+Those operators could be applied to sets and to types that are convertible to sets like [[lists|List]] and sequences (see [[composite types|Composite types]]). They ignore duplicates.
 
 * `A {-} B` is the set difference, so elements in A that are not in B.
 * `A {+} B` is the set union, so elements that are either in A or B or both.

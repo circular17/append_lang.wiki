@@ -1,6 +1,6 @@
-💡 This page only contains ideas. The examples need to be adapted to the current syntax.
+💡 This page contains ideas, except where ✅ is written. The examples need to be adapted to the current syntax.
 
-What exists today to combine values is the [[types with tags|Type declarations]].
+What exists today to combine values: [[lists|List]] and [[types with tags|Type declarations]].
 
 Composite types represent aggregated or organized data. They broadly encompass collections, associations, and tagged values.
 
@@ -41,9 +41,7 @@ You can deconstruct tuples:
 
 ### List
 
-A list is a series of values of the same type, that has variable length and is ordered. It can be accessed by index:
-* `let a = [1, 2, 3]` defines a constant list of type `[int]`.
-* `a[1] = 2` is true.
+✅ Available: see [[list|List]].
 
 ### Linked list
 
@@ -61,7 +59,7 @@ A set is a collection of unique values of the same type. It is not ordered and e
 
 An enumerator is a lazy evaluated list. It can only be traversed once. It is represented by two generics types `T-enum` and `T-asyncEnum` where T is the type for enumerated items.
 
-[[Ranges|Range]] are provided as a way of producing usual enumerators, like `0..<10` for the range from 0 to 10 excluded.
+[[Ranges|Range]], which are ✅ available, are a simple case of it.
 
 An enumerator can also be expressed with the `enum` keyword like a [[function|Function declarations]] that yields the values. For example:
 ```scala

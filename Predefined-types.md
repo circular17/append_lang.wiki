@@ -46,9 +46,13 @@ The void value `()` is the only possible value for the type `void`. It is writte
 
 `int?` is an `int` that can be missing, and `int!` is an `int` or an error. See [[Missing values and errors]].
 
+### Lists and ranges
+
+`[int]` is a [[list|List]] of `int`. The type `range` contains the integers between two values: see [[range|Range]].
+
 ## 💡 Ideas
 
 * `int` could contain any integer without any limit, for example `100e50`.
-* Types could be combined into [[composite types|Composite types]]: tuple, list, enumerator, linked list, set, dictionary and [[record|Record]].
-* The concatenation operator `++` would work for most composite types.
+* Types could be combined into [[composite types|Composite types]]: tuple, enumerator, linked list, set, dictionary and [[record|Record]].
+* The concatenation operator `++`, available for strings and lists, would work for most composite types.
 * A function type, for example `int -> ()` for a function taking an `int` and returning nothing.

@@ -34,24 +34,26 @@ i < 10 loop {
 }
 ```
 
+After a [[list|List]] or a [[range|Range]], the loop goes through its values. The keywords `break` and `next` work the same way.
+
+```scala
+["Ada", "Alan"] loop @name { name print }
+1..=3 loop @i { i print }
+1..=2 loop { "hip" print }           // the value is not needed
+
+var results: [int!] = [#ok 5, #err "too bad"]
+results loop                         // the cases apply to each value
+| #ok @x -> x print
+| #err @message -> message print
+```
+
+The list is evaluated once: changing it during the loop does not change what the loop goes through.
+
 ## 💡 Ideas
 
-### Loop on data
+### Loop on other data
 
-When the data is enumerable, `each` would loop over the values, until the end of the data is reached or a `break` or `return` instruction is encountered (see [[range|Range]]):
-
-```text
-0 ..= 9 each @n
-    "n = {n}" print
-```
-
-The item could be directly matched, for example to handle errors:
-
-```text
-a each
-| #ok @x -> result += x
-| #err @e -> return #err e
-```
+`loop` could also go through [[sets, dictionaries and enumerators|Composite types]].
 
 ### Block about a value
 

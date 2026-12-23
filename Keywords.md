@@ -8,7 +8,7 @@ Append tries to have few reserved words: **symbols to calculate, words to struct
 | `func` | introduces a [function](https://github.com/circular17/append_lang/wiki/Function-declarations) |
 | `var` | introduces a [variable](https://github.com/circular17/append_lang/wiki/Variable-and-constant-declarations) |
 | `else` | alternative of a condition: `a ? b else c` |
-| `loop` | [repeats](https://github.com/circular17/append_lang/wiki/Flow-control) while a condition is true, or until `break` |
+| `loop` | [repeats](https://github.com/circular17/append_lang/wiki/Flow-control) while a condition is true, for each value, or until `break` |
 | `break` | exits the current loop |
 | `next` | goes to the next iteration of the loop |
 | `return` | returns to the caller |
@@ -25,5 +25,5 @@ Words that have been considered. Some may become useful, others could be replace
 * [[Records|Record]]: `const`, `base`, `init`, `prop`, `new`.
 * Functions: `async`, `global`, `defer`, `mut`, `yield`.
 * Blocks: `wise`, `when`, `resume`, `with`.
-* Loops: `each`, `repeat`.
+* Loops: `repeat`.
 * Operators: `in` (checks if an element is within a collection), `by` (step of a [[range|Range]]).
