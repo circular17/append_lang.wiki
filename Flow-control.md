@@ -9,7 +9,7 @@ The pipe `\` carries the value to the next function: `12 square \ double`. See [
 ### Conditional branching
 
 ```scala
-(12 > 10 ? "greater" else "not greater") \ print
+12 > 10 ? "greater" else "not greater" \ print
 var n = 5
 n > 3 ? {
   "big" print
@@ -18,7 +18,17 @@ n > 3 ? {
 n print
 ```
 
-Without `else`, there is no value. To choose according to a value, see [[pattern matching|Pattern matching]].
+A pipe at the end applies to the result, whichever branch it comes from. Without `else`, there is no value, so the pipe is a part of the branch:
+
+```scala
+var x = 5
+x > 3 ? "big" else "small" \ print       // writes one or the other
+x > 3 ? "big" \ print                    // writes only if x > 3
+```
+
+To have a pipe in a branch before `else`, write brackets or braces: `x > 3 ? { a \ print } else { b \ print }`.
+
+To choose according to a value, see [[pattern matching|Pattern matching]].
 
 ### Loops
 
