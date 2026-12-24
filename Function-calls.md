@@ -45,6 +45,15 @@ func a: int 'clamp' low: int; high: int => a < low ? low else a > high ? high el
 15 clamp 0; 10 \ print   // 10
 ```
 
+### Giving a function
+
+A parameter can be a function, either a [[lambda|Lambda functions]] or an existing one between quotes.
+
+```scala
+[1, 2, 3] map @x => x * 2 \ print   // [2, 4, 6]
+[3, 1, 2] sort '<' \ print          // [1, 2, 3]
+```
+
 ### Opposite of a function
 
 `5 !even` is the opposite of `5 even`.

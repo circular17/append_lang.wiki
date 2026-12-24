@@ -12,6 +12,7 @@ If the end is before the start, the range is empty.
 var r: range = 0..<10
 r count \ print              // 10
 1..=4 \ list \ print         // [1, 2, 3, 4]
+1..=4 \ reduce 0; '+' \ print   // 10
 ```
 
 A range has a lower priority than calculations and function calls: `0..<n + 1` is `0..<(n + 1)`.

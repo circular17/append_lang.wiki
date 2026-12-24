@@ -47,6 +47,21 @@ See [[flow control|Flow control]].
 ["Ada", "Alan"] loop @name { "Hello {name}" print }
 ```
 
+### Transforming, filtering and sorting
+
+These functions give a new list. They receive a [[lambda or an existing function|Lambda functions]], and also apply to [[ranges|Range]].
+
+```scala
+var a = [3, 1, 2]
+a map @x => x * 10 \ print           // [30, 10, 20]
+a where @x => x > 1 \ print          // [3, 2]
+a sort '<' \ print                   // [1, 2, 3]
+a sort '>' \ print                   // [3, 2, 1]
+a reduce 0; '+' \ print              // 6, starting with 0
+```
+
+The function given to `sort` tells if the first value goes before the second.
+
 ### Lists in lists
 
 ```scala
@@ -59,5 +74,4 @@ grid print
 
 * Constant lists, with `let`.
 * `mut myList add 12`, to allow a function to modify the list of the caller.
-* Transforming, filtering and sorting with [[lambda functions|Lambda functions]].
 * Other collections: see [[composite types|Composite types]].

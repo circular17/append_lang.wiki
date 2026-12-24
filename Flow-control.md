@@ -9,7 +9,7 @@ The pipe `\` carries the value to the next function: `12 square \ double`. See [
 ### Conditional branching
 
 ```scala
-12 > 10 ? "greater" else "not greater" \ print
+(12 > 10 ? "greater" else "not greater") \ print
 var n = 5
 n > 3 ? {
   "big" print
@@ -46,6 +46,15 @@ results loop                         // the cases apply to each value
 | #ok @x -> x print
 | #err @message -> message print
 ```
+
+The instructions are always between braces. An expression after `loop` is a [[function|Lambda functions]], called with each value:
+
+```scala
+["Ada", "Alan"] loop 'print'
+1..=3 loop @x => (x * x) print
+```
+
+A block `@x { ... }` is a part of the code around it: it can modify its variables and use `break`, `next` and `return`. A lambda `@x => ...` cannot.
 
 The list is evaluated once: changing it during the loop does not change what the loop goes through.
 

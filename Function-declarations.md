@@ -45,7 +45,7 @@ func a: point '+' b: point -> point
 
 Functions can be defined inside other functions, and use their variables. Several functions can have the same name with different types of parameters.
 
-See also [[missing values and errors|Missing values and errors]].
+See also [[functions as values|Lambda functions]] and [[missing values and errors|Missing values and errors]].
 
 ## 💡 Ideas
 
@@ -58,4 +58,3 @@ See also [[missing values and errors|Missing values and errors]].
       "Hello" print
   end
   ```
-* Functions as values: see [[lambda functions|Lambda functions]].
