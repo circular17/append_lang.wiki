@@ -64,7 +64,7 @@ The instructions are always between braces. An expression after `loop` is a [[fu
 1..=3 loop @x => (x * x) print
 ```
 
-A block `@x { ... }` is a part of the code around it: it can modify its variables and use `break`, `next` and `return`. A lambda `@x => ...` cannot.
+A block `@x { ... }` is a part of the code around it: it can modify its variables and use `break`, `next` and `return`. A lambda `@x => ...` cannot. The value `@x` itself cannot be modified.
 
 The list is evaluated once: changing it during the loop does not change what the loop goes through.
 

@@ -7,6 +7,7 @@ Append tries to have few reserved words: **symbols to calculate, words to struct
 | `type` | introduces a [type](https://github.com/circular17/append_lang/wiki/Type-declarations) |
 | `func` | introduces a [function](https://github.com/circular17/append_lang/wiki/Function-declarations) |
 | `var` | introduces a [variable](https://github.com/circular17/append_lang/wiki/Variable-and-constant-declarations) |
+| `let` | introduces a [constant](https://github.com/circular17/append_lang/wiki/Variable-and-constant-declarations) |
 | `else` | alternative of a condition: `a ? b else c` |
 | `loop` | [repeats](https://github.com/circular17/append_lang/wiki/Flow-control) while a condition is true, for each value, or until `break` |
 | `break` | exits the current loop |
@@ -20,7 +21,7 @@ Append tries to have few reserved words: **symbols to calculate, words to struct
 
 Words that have been considered. Some may become useful, others could be replaced by symbols or simple functions.
 
-* Declarations: `let` (constant), `alias`, `enum` (enumerator), `sub` (function without result).
+* Declarations: `alias`, `enum` (enumerator), `sub` (function without result).
 * Types: `any`, `set`, `dict`.
 * [[Records|Record]]: `const`, `base`, `init`, `prop`, `new`.
 * Functions: `async`, `global`, `defer`, `mut`, `yield`.

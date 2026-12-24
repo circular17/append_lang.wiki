@@ -15,21 +15,38 @@ year += 1
 * A variable is visible from its declaration to the end of its block.
 * A type with tags has no default value, so the initial value is required.
 
-## 💡 Ideas
-
 ### Constants
 
-Constants are immutable values, meaning once they are assigned a value, it cannot be changed. The keyword `let` would precede a constant declaration:
+The keyword `let` declares a constant. The value is required, and the type is optional.
 
-* `let pi = 3.14` has implicit type `float`.
-* `let a = [1, 2, 3]` defines a constant list of integers.
-* `let person = {| firstName: "John", var lastName: "Doe" |}`: even though `lastName` is a variable within the record, it is immutable due to the constant declaration of `person`.
+```scala
+let pi = 3.14
+let limit: int = 100
+let a = [1, 2, 3]
+"{pi} {limit} {a}" print
+```
 
-What it would imply:
+A constant cannot be changed, and neither can what it contains: `pi := 3.0`, `a[1] := 4` and `a ++= [4]` are errors, found before the program runs.
 
-* **Value assignment**: `x := 5` would be a compile error if `x` is a constant.
-* **List modifications**: trying to modify an element of a constant list, such as `a[1] := 4`, would not be permitted.
-* **Function parameters**: constants could not be passed as mutable parameters. Thus, `mut person changeName` would be flagged during compilation.
+### What can be modified
+
+Only what is declared with `var` can be modified. The parameters of [[functions|Function declarations]] and the values named with `@x` are like constants. To start from their value, copy it in a variable:
+
+```scala
+func l: [int] 'with_zero' {
+  var copy = l
+  copy[0] := 0
+  copy
+}
+
+let a = [1, 2, 3]
+a with_zero \ print          // [0, 2, 3]
+a print                      // [1, 2, 3]
+```
+
+The variable can even have the same name as the parameter: `var l = l`.
+
+## 💡 Ideas
 
 ### Private names
 
@@ -42,4 +59,4 @@ An identifier starting with `_` would be private to its module, like `let _pi = 
 
 ### Mutable parameters
 
-Variables could be passed as mutable to functions: `mut year addOne`, supposing the function `addOne` increments its parameter.
+Variables could be passed as mutable to functions: `mut year addOne`, supposing the function `addOne` increments its parameter. This would be refused for a constant.

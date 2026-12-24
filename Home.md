@@ -12,7 +12,7 @@ Each page separates two things:
 | Page | ✅ Available | 💡 Ideas |
 |---|---|---|
 | [[Predefined types]] | `int`, `float`, `bool`, `string`, `void` | integers without limit |
-| [[Variable and constant declarations]] | `var` | `let`, private names, several names at once |
+| [[Variable and constant declarations]] | `var`, `let` | private names, several names at once |
 | [[Operators]] | arithmetic, comparison, logic, `++` | sets, composition, exponentiation, bits |
 | [[Function calls]] | `a f b; c`, pipe `\`, `!f` | `mut`, `defer` |
 | [[Function declarations]] | `func`, nested functions | `sub`, `async`, effects, error blocks |
@@ -22,7 +22,7 @@ Each page separates two things:
 | [[Type declarations]] | types with tags | tuples, generics |
 | [[Missing values and errors]] | `int?`, `int!`, `fill`, `recover`, `require` | `when` block, `resume` |
 | [[Alias declarations]] | | everything |
-| [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at`, `map`, `where`, `sort`, `reduce` | constant lists |
+| [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at`, `map`, `where`, `sort`, `reduce` | `mut` |
 | [[Range]] | `1..=10`, `0..<10` | steps, descending ranges |
 | [[Composite types]] | | tuples, sets, dictionaries, enumerators |
 | [[Record]] | | everything |

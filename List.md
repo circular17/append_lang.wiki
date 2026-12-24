@@ -27,6 +27,8 @@ b[0] := 9
 "{a} {b}" print              // [1, 2] [9, 2]
 ```
 
+A list declared with `let` cannot be modified, nor its elements. See [[constants|Variable and constant declarations]].
+
 ### Reading elements
 
 An index outside of the list stops the program. The functions `at`, `first` and `last` give an [[optional value|Missing values and errors]] instead.
@@ -72,6 +74,5 @@ grid print
 
 ## 💡 Ideas
 
-* Constant lists, with `let`.
 * `mut myList add 12`, to allow a function to modify the list of the caller.
 * Other collections: see [[composite types|Composite types]].

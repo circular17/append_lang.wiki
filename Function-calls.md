@@ -58,6 +58,10 @@ A parameter can be a function, either a [[lambda|Lambda functions]] or an existi
 
 `5 !even` is the opposite of `5 even`.
 
+### Unused values
+
+An instruction whose value is not used, like `x + 1` followed by other instructions, gives a warning before the program runs. The program runs anyway. In the same way, `x = 5` alone gives a warning, because it compares: use `x := 5` to change the variable.
+
 ## 💡 Ideas
 
 ### Mutable parameters

@@ -21,6 +21,8 @@ func () 'answer' => 42
 
 The return type can be left out, except if the function is called before the end of its definition, in particular when it is recursive.
 
+Parameters cannot be modified. To start from their value, copy it in a [[variable|Variable and constant declarations]]: `var n = n`.
+
 The first parameter can be directly [[matched|Pattern matching]]:
 
 ```scala
