@@ -3,9 +3,9 @@
 A record contains values with a name. In a type, `:` tells the type of each field. In a value, `=` tells its value:
 
 ```scala
-type person = {. name: string, age: int .}
+type person = {. name: string, age: int }
 
-var ada = {. name = "Ada", age = 36 .}
+var ada = {. name = "Ada", age = 36 }
 let before = ada
 ada.age += 1
 "{ada.name} was {before.age}, now {ada.age}" print    // Ada was 36, now 37
@@ -25,9 +25,9 @@ Records can contain lists and other records:
 ```scala
 var drawing = {.
   title = "House"
-  size = {. width = 800, height = 600 .}
+  size = {. width = 800, height = 600 }
   points = [(0, 0), (10, 5)]
-.}
+}
 drawing.size.width := 1024
 drawing.points ++= [(20, 0)]
 "{drawing.size.width}, {drawing.points count} points" print   // 1024, 3 points
@@ -38,13 +38,13 @@ drawing.points ++= [(20, 0)]
 A [[case|Pattern matching]] only mentions the useful fields. They can be compared directly:
 
 ```scala
-type person = {. name: string, age: int .}
+type person = {. name: string, age: int }
 
 func p: person 'describe' -> string
-  | {. age < 18, name = @n .} -> "{n} is a minor"
-  | {. name = @n .} -> "{n} is an adult"
+  | {. age < 18, name = @n } -> "{n} is a minor"
+  | {. name = @n } -> "{n} is an adult"
 
-{. name = "Ada", age = 36 .} describe \ print          // Ada is an adult
+{. name = "Ada", age = 36 } describe \ print          // Ada is an adult
 ```
 
 ### With a tag
@@ -52,14 +52,14 @@ func p: person 'describe' -> string
 The names of the fields already tell what a record is, so it does not need a [[tag|Type declarations]]. A tag is useful when there is something to distinguish:
 
 ```scala
-type person = {. name: string, age: int .}
+type person = {. name: string, age: int }
 type contact = #relative person | #star person
 
 func c: contact 'describe' -> string
-  | #relative {. name = @n .} -> "{n}, from the family"
-  | #star {. name = @n .} -> "{n}, the star"
+  | #relative {. name = @n } -> "{n}, from the family"
+  | #star {. name = @n } -> "{n}, the star"
 
-let ada = {. name = "Ada", age = 36 .}
+let ada = {. name = "Ada", age = 36 }
 #star ada \ describe \ print                           // Ada, the star
 ```
 
@@ -71,10 +71,10 @@ The notations below are not decided.
 
 * A default value for a field.
 * A copy with one field changed, in one expression. The first idea was `p <| x: 4.0`, and `p <| !x` to remove a field.
-* A shorter way to write `{. name = name .}`.
+* A shorter way to write `{. name = name }`.
 * A type that includes the fields of other ones, with `...`:
 ```scala
-type point = {. x: float, y: float .}
-type point3 = {. ...point, z: float .}
+type point = {. x: float, y: float }
+type point3 = {. ...point, z: float }
 ```
 * A generic type, where the type of the fields is chosen when using it.

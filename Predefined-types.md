@@ -60,7 +60,7 @@ The void value `()` is the only possible value for the type `void`. It is writte
 
 ### Records
 
-`{. name: string, age: int .}` contains values with a name: see [[record|Record]].
+`{. name: string, age: int }` contains values with a name: see [[record|Record]].
 
 ## 💡 Ideas
 

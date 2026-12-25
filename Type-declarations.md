@@ -98,6 +98,3 @@ type<T> vec3 = T^3            // a tuple of three values of some type T
 var v: int-vec3 = (1, 2, 3)
 ```
 
-### Naming what is in a parameter
-
-`func #point (x: int, y: int) 'norm2' => x * x + y * y` would directly give a name to the values of the tuple.

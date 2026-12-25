@@ -24,7 +24,7 @@ Enumerator   T-enum        No        No          No          No         No      
 Name        Syntax        Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
 ----------  ------------  -------  ---------  -----------  ---------  ---------  ------  ---------
 Dictionary  dict{T->U}      No        Yes         No          Yes        No        Yes    No
-Record      {.a: U, b: V.}  No        No          Yes         No         No        Yes    Property
+Record      {. a: U, b: V }  No        No          Yes         No         No        Yes    Property
 ```
 
 Note: in records, keys are identifiers with potential varied types. Record values can be accessed by member name, not by index.
@@ -36,8 +36,8 @@ Note: in records, keys are identifiers with potential varied types. Record value
 | ✅ Tuple | `(2, 3)` | `(int, int)` | |
 | ✅ List | `[2, 3]` | `[int]` | read with `l[0]` |
 | Dictionary | `[5 -> "five"]` | `[int -> string]` | read with `d[5]` |
-| ✅ Record | `{. name = "Ada" .}` | `{. name: string .}` | read with `p.name` |
-| Set | `{\| 1, 2 \|}` | `{\| int \|}` | with a vertical bar like a union |
+| ✅ Record | `{. name = "Ada" }` | `{. name: string }` | read with `p.name` |
+| Set | `{\| 1, 2 }` | `{\| int }` | with a vertical bar like a union |
 
 ## Collections
 
@@ -53,7 +53,7 @@ func a: int 'divide' b: int => (a / b, a % b)
 17 divide 5 | (@quotient, @rest) -> "{quotient}, rest {rest}" print
 ```
 
-💡 `let (x, y) = (3, 4)` could directly define several constants.
+They can also be named directly: `let (@x, @y) = (3, 4)`.
 
 ### List
 
@@ -116,8 +116,6 @@ A dictionary pairs unique keys with corresponding values.
 ### Record
 
 ✅ Available: see [[record|Record]].
-
-💡 `let {. x = @x .} = p` could directly define constants from the fields.
 
 ## Tagged value
 

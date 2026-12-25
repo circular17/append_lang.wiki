@@ -33,14 +33,43 @@ func s: shape 'area' -> float
 | `5`, `"a"`, `yes` | this value |
 | `< 5` | also `<=`, `>`, `>=`, `!=` |
 | `(@x, 0)` | a tuple with these values |
-| `{. name = @n, age > 18 .}` | a record with these values, the other fields being ignored |
+| `{. name = @n, age > 18 }` | a record with these values, the other fields being ignored |
 | `#circle @r`, `#empty` | this tag |
 | `0, 1` | one of the patterns |
 
 The compiler reports values that are not handled, and cases that are never reached.
 
+### Without cases
+
+When a value always has the same form, a pattern can directly name what it contains. In the parameters of a function, the type of each value is written. `_: type` is a value that is not used:
+
+```scala
+func #point (@ax: int, @ay: int) 'plus' #point (@bx: int, @by: int)
+  => #point (ax + bx, ay + by)
+
+#point (1, 2) \ plus #point (3, 4) \ print      // #point (4, 6)
+```
+
+In a [[lambda|Lambda functions]], a loop or after `let`, the types are already known:
+
+```scala
+let points = [(1, 2), (3, 4)]
+points map (@x, @y) => x * y \ print            // [2, 12]
+points loop (@x, @y) { "{x}, {y}" print }
+let (@quotient, @rest) = (17 / 5, 17 % 5)
+```
+
+When a function only has cases, its parameter does not need a name:
+
+```scala
+func _: int 'describe' -> string
+  | 0 -> "zero"
+  | _ -> "another number"
+
+5 describe \ print                              // another number
+```
+
 ## 💡 Ideas
 
 * An additional condition on a case.
-* A function that matches its parameter currently mentions its type, then its content again in the cases. This could be written only once.
 * Deconstruction of lists.

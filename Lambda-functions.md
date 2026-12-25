@@ -21,6 +21,15 @@ var answer = () => 42
 () answer \ print
 ```
 
+A lambda can directly name what the value contains, with a [[pattern|Pattern matching]]:
+
+```scala
+[(1, 2), (3, 4)] map (@x, @y) => x * y \ print   // [2, 12]
+[#circle 1, #circle 2] map (#circle @r) => r \ print
+```
+
+The brackets are needed around `#circle @r`, because `#circle @r => r` is a tag containing a lambda.
+
 The body can be a block in braces, and `return` leaves only the lambda.
 
 ### Chaining

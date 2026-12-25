@@ -38,9 +38,8 @@ func n: int 'factorial' -> int!
 Functions can also define an [[operator|Operators]] for other types:
 
 ```scala
-type point = #point (int, int)
-func a: point '+' b: point -> point
-  => (a, b) | (#point (@ax, @ay), #point (@bx, @by)) -> #point (ax + bx, ay + by)
+func #point (@ax: int, @ay: int) '+' #point (@bx: int, @by: int)
+  => #point (ax + bx, ay + by)
 
 #point (1, 2) + #point (3, 4) \ print
 ```
