@@ -29,6 +29,7 @@ func s: shape 'area' -> float
 |---|---|
 | `_` | any value |
 | `@name` | any value, available as `name` |
+| `@n: int`, `_: int` | any `int`, when several types are possible |
 | `5`, `"a"`, `yes` | this value |
 | `< 5` | also `<=`, `>`, `>=`, `!=` |
 | `(@x, 0)` | a tuple with these values |

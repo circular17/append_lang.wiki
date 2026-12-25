@@ -70,6 +70,22 @@ circles map 'area' \ print             // [3, 12]
 * When a function exists for several types, the most specific one is used.
 * Without a name, a choice is written in brackets: `func p: (point | #empty) 'f'`.
 
+The types do not need a tag. The type of the value is then recognized with `@name: type`:
+
+```scala
+type json = int | string | [json] | #null
+
+func j: json 'sum' -> int
+  | @n: int -> n
+  | @l: [json] -> l map 'sum' \ reduce 0; '+'
+  | _ -> 0
+
+let j: json = [1, "a", [2, 3]]
+j sum \ print                          // 6
+```
+
+A value must be recognized before using it as an `int`: `j + 1` is an error.
+
 ## 💡 Ideas
 
 ### Records
@@ -84,10 +100,6 @@ Generics could be defined with the generic parameters and a dash as a prefix:
 type<T> vec3 = T^3            // a tuple of three values of some type T
 var v: int-vec3 = (1, 2, 3)
 ```
-
-### Values without tag
-
-A choice could contain types without tag, like `int | #err string`.
 
 ### Naming what is in a parameter
 

@@ -46,6 +46,14 @@ The void value `()` is the only possible value for the type `void`. It is writte
 
 `int?` is an `int` that can be missing, and `int!` is an `int` or an error. See [[Missing values and errors]].
 
+### Several possible types
+
+`(int | string)` is either an `int` or a `string`: see [[type declarations|Type declarations]].
+
+### Functions
+
+`(int -> bool)` is a function taking an `int` and giving a `bool`: see [[lambda functions|Lambda functions]].
+
 ### Lists and ranges
 
 `[int]` is a [[list|List]] of `int`. The type `range` contains the integers between two values: see [[range|Range]].
@@ -53,6 +61,6 @@ The void value `()` is the only possible value for the type `void`. It is writte
 ## 💡 Ideas
 
 * `int` could contain any integer without any limit, for example `100e50`.
-* Types could be combined into [[composite types|Composite types]]: tuple, enumerator, linked list, set, dictionary and [[record|Record]].
+* Types could be combined into other [[composite types|Composite types]]: enumerator, linked list, set, dictionary and [[record|Record]].
 * The concatenation operator `++`, available for strings and lists, would work for most composite types.
-* A function type, for example `int -> ()` for a function taking an `int` and returning nothing.
+* A type for exact decimal numbers, in particular for prices.
