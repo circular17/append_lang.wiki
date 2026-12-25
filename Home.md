@@ -15,13 +15,13 @@ Each page separates two things:
 | [[Variable and constant declarations]] | `var`, `let` | private names, several names at once |
 | [[Operators]] | arithmetic, comparison, logic, `++` | sets, composition, exponentiation, bits |
 | [[Function calls]] | `a f b; c`, pipe `\`, `!f` | `mut`, `defer` |
-| [[Function declarations]] | `func`, nested functions | `sub`, `async`, effects, error blocks |
+| [[Function declarations]] | `func`, nested functions, `any T func` | `sub`, `async`, effects, error blocks |
 | [[Lambda functions]] | `@x => ...`, `'name'`, `(int => bool)` | composition, shared objects |
 | [[Flow control]] | `? else`, `loop`, `break`, `next` | `wise`, `repeat` |
 | [[Pattern matching]] | `\| pattern -> ...` | lists |
-| [[Type declarations]] | tags, names of types, choices | generics |
+| [[Type declarations]] | tags, names of types, choices, generic types | |
 | [[Missing values and errors]] | `int?`, `int!`, `fill`, `recover`, `require` | `when` block, `resume` |
-| [[Alias declarations]] | `type name = ...` | generic aliases |
+| [[Alias declarations]] | `type name = ...` | |
 | [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at`, `map`, `where`, `sort`, `reduce` | `mut` |
 | [[Range]] | `1..=10`, `0..<10` | steps, descending ranges |
 | [[Composite types]] | tuples, records | sets, dictionaries, enumerators |

@@ -87,14 +87,29 @@ j sum \ print                          // 6
 
 A value must be recognized before using it as an `int`: `j + 1` is an error.
 
-## 💡 Ideas
+### Generic types
 
-### Generics
+A type can depend on other ones. It is defined the way it is used, with the types to choose before a dash:
 
-Generics could be defined with the generic parameters and a dash as a prefix:
+```scala
+type T-tree = #empty | #node (T-tree, T, T-tree)
+type T-vec3 = T^3
+type K-V-table = [(K, V)]
 
-```text
-type<T> vec3 = T^3            // a tuple of three values of some type T
-var v: int-vec3 = (1, 2, 3)
+any T func _: T-tree 'size' -> int
+  | #empty -> 0
+  | #node (@left, _, @right) -> left size + 1 + right size
+
+var t: int-tree = #node (#empty, 5, #empty)
+t size \ print                         // 1
+
+var v: float-vec3 = (1.0, 2.0, 3.0)
+var ages: string-int-table = [("Ada", 36)]
 ```
+
+* Each type takes what it needs just before it: `int-tree-vec3` is three values of type `int-tree`, and `string-int-tree-table` is a table from `string` to `int-tree`.
+* Brackets can make it clearer: `string-(int-tree)-table`.
+* `#empty \ size` is an error, as nothing tells which tree it is. Store the value in a variable with a type.
+
+The functions for these types are [[generic functions|Function declarations]].
 

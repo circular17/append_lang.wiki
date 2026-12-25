@@ -46,7 +46,35 @@ func #point (@ax: int, @ay: int) '+' #point (@bx: int, @by: int)
 
 Functions can be defined inside other functions, and use their variables. Several functions can have the same name with different types of parameters.
 
-See also [[functions as values|Lambda functions]] and [[missing values and errors|Missing values and errors]].
+### Generic functions
+
+A generic function works with several types. `any` gives a name to a type that can be anything. It is deduced from the values when calling the function:
+
+```scala
+any T func list: [T] 'second' -> T? => list at 1
+any T, U func (@a: T, @b: U) 'swap' => (b, a)
+
+[1, 2, 3] second \ print               // #ok 2
+(1, "a") swap \ print                  // ("a", 1)
+```
+
+A value of such a type can be given, stored, compared with `=` or written, but there is no `+` for example. With `like`, the function can do what is possible with the given type:
+
+```scala
+any T like int
+func {. x = @ax: T, y = @ay: T } 'plus' {. x = @bx: T, y = @by: T }
+  => {. x = ax + bx, y = ay + by }
+
+{. x = 1, y = 2 } plus {. x = 3, y = 4 } \ print
+{. x = 1.5, y = 2.0 } plus {. x = 3.0, y = 4.0 } \ print
+```
+
+* The definition is checked with `int` here, then for each other type it is used with. If a type is not possible, the error is where the function is called.
+* `any` applies only to the function that follows, on the same line or on the next one.
+* Each type after `any` must be in the parameters.
+* If there is also a function for the precise type, like `[int]`, it is preferred.
+
+See also [[generic types|Type declarations]], [[functions as values|Lambda functions]] and [[missing values and errors|Missing values and errors]].
 
 ## 💡 Ideas
 

@@ -9,11 +9,10 @@ window += 1
 window print
 ```
 
-## 💡 Ideas
+It can depend on another type, written before a dash:
 
-An alias could have a generic parameter:
-
-```text
+```scala
 type T-list = [T]
-var a: int-list              // a would be of type [int]
+var a: int-list = [1, 2]     // the variable is of type [int]
+a print
 ```

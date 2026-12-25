@@ -17,12 +17,14 @@ Append tries to have few reserved words: **symbols to calculate, words to struct
 | `yes`, `no` | the two values of `bool` |
 | `or`, `xor`, `not` | [logic](https://github.com/circular17/append_lang/wiki/Operators) |
 
+`any` and `like` introduce the types of a [generic function](https://github.com/circular17/append_lang/wiki/Function-declarations), but they are not reserved: a variable can have this name.
+
 ## 💡 Ideas
 
 Words that have been considered. Some may become useful, others could be replaced by symbols or simple functions.
 
 * Declarations: `enum` (enumerator), `sub` (function without result).
-* Types: `any`, `set`, `dict`.
+* Types: `set`, `dict`.
 * [[Records|Record]]: `const`, `base`, `init`, `prop`, `new`.
 * Functions: `async`, `global`, `defer`, `mut`, `yield`.
 * Blocks: `wise`, `when`, `resume`, `with`.

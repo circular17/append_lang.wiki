@@ -65,6 +65,14 @@ let ada = {. name = "Ada", age = 36 }
 
 The dot goes through a tag if this is the only possibility: `(#star ada).name`. With a choice, use cases to know what the value contains.
 
+The type of the fields can be chosen when using the type, see [[generic types|Type declarations]]:
+
+```scala
+type T-point = {. x: T, y: T }
+let p: float-point = {. x = 1.5, y = 2.0 }
+p.x print                                              // 1.5
+```
+
 ## 💡 Ideas
 
 The notations below are not decided.
@@ -77,4 +85,4 @@ The notations below are not decided.
 type point = {. x: float, y: float }
 type point3 = {. ...point, z: float }
 ```
-* A generic type, where the type of the fields is chosen when using it.
+
