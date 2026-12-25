@@ -1,10 +1,19 @@
-💡 This page only contains ideas. The examples need to be adapted to the current syntax.
+## ✅ Available
 
-An alias is a name that is defined to be a type expression, but the name is not part of type. It is just a shorthand:
+An alias is another name for a type. There is no specific keyword, as this is what `type` does: see [[type declarations|Type declarations]].
+
 ```scala
-alias handle = int
-var windowHandle: handle = 0 // windowHandle variable will simply be of type int
+type handle = int
+var window: handle = 0       // the variable is of type int
+window += 1
+window print
+```
 
-alias T-list = [T]
-var a: T-list // a will be of type [T]
+## 💡 Ideas
+
+An alias could have a generic parameter:
+
+```text
+type T-list = [T]
+var a: int-list              // a would be of type [int]
 ```

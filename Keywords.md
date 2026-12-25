@@ -21,7 +21,7 @@ Append tries to have few reserved words: **symbols to calculate, words to struct
 
 Words that have been considered. Some may become useful, others could be replaced by symbols or simple functions.
 
-* Declarations: `alias`, `enum` (enumerator), `sub` (function without result).
+* Declarations: `enum` (enumerator), `sub` (function without result).
 * Types: `any`, `set`, `dict`.
 * [[Records|Record]]: `const`, `base`, `init`, `prop`, `new`.
 * Functions: `async`, `global`, `defer`, `mut`, `yield`.

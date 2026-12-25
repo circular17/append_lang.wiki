@@ -2,7 +2,9 @@
 
 A record represents a collection of named values. While they bear similarities to objects in object-oriented programming with attributes such as properties and constructors, records in Append have their distinctive characteristics. Records can either be anonymous or have a designated type name.
 
-**Open question**: the members are written here `x float` for a type and `x: 3.0` for a value. In the current syntax, `x: float` tells a type, as with parameters and tags. The notation of the values needs to be chosen accordingly.
+**Notation**: the examples below come from the first ideas. The current direction is that `:` always tells a type and `=` a value: `{| x: float; y: float |}` for the type, `{| x = 3.0; y = 45.4 |}` for the value. A member would be read with `p.x`, and changed with `p.x := 5.0` if `p` is a variable.
+
+When the order of the values is obvious, a [[tuple|Composite types]] is enough: `#point (2, 3)`. A record would be useful when the values need a name.
 
 Here is an anonymous record: `let myPoint = {| x: 3.0, y: 45.4 |}`
 

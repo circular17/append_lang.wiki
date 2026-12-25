@@ -1,31 +1,61 @@
 ## ✅ Available
 
-A type declaration is introduced with the `type` keyword. The type is a choice between tags, each one containing its own values. It can contain itself.
+### Tags
+
+A tag tells what a value is. It is followed by one value or by nothing. To have several ones, use a [[tuple|Composite types]]. A tag does not have to be defined:
 
 ```scala
-type tree = #empty | #node left: tree; value: int; right: tree
+var p = #point (2, 3)                  // its type is #point int^2
+p := #point (4, 5)
+
+func p: #point int^2 'x'
+  | #point (@x, _) -> x
+
+p x \ print                            // 4
+```
+
+### Giving a name to a type
+
+The `type` keyword gives a name to any type. It does not create another type: `point2` and `#point int^2` are the same.
+
+```scala
+type point2 = #point int^2
+type point3 = #point int^3
+type pair = (int, int)
+
+func p: point2 'dimension' => 2
+func p: point3 'dimension' => 3
+
+#point (1, 2, 3) \ dimension \ print   // 3
+```
+
+### Choice between tags
+
+A type can accept several tags. It can contain itself.
+
+```scala
+type tree = #empty | #node (tree, int, tree)
 
 func t: tree 'sum' -> int
   | #empty -> 0
-  | #node @left; @value; @right -> left sum + value + right sum
+  | #node (@left, @value, @right) -> left sum + value + right sum
 
-var t: tree = #node #empty; 5; (#node #empty; 8; #empty)
+var t: tree = #node (#empty, 5, #node (#empty, 8, #empty))
 t print
 t sum \ print
 ```
 
-The values are read with [[pattern matching|Pattern matching]]. `=`, `!=`, `string` and `print` are available for all these types.
+* The values are read with [[pattern matching|Pattern matching]]. `=`, `!=`, `string` and `print` are available for all these types.
+* A value can be given to any type that accepts its tag.
+* With `var t = #empty`, the variable only accepts `#empty`. With `var t: tree = #empty`, it accepts any `tree`.
 
 ## 💡 Ideas
 
-### Other types with a name
+### Choice between types with a name
 
-```text
-type vec2 = float * float     // a tuple of two floats
-var u = #vec2 (12.5, 8.0)     // a new variable of type vec2
-```
+`type shape = point2 | #empty` would combine a type that already has a name with other tags.
 
-[[Records|Record]] could be defined the same way and have specific features of inheritance.
+[[Records|Record]] could be put after a tag, to name what it contains.
 
 ### Generics
 
@@ -33,13 +63,13 @@ Generics could be defined with the generic parameters and a dash as a prefix:
 
 ```text
 type<T> vec3 = T^3            // a tuple of three values of some type T
-var v = #int-vec3 (1, 2, 3)
+var v: int-vec3 = (1, 2, 3)
 ```
 
-### Tags without declaration
+### Values without tag
 
-A tag could be used without declaring it in a type, to clarify the intent of a value: `#ok 42` would be of type `#ok int`. Tags could be nested: `#ok #found 42` would be `#ok (#found 42)`. Types could then be combined in place, like `int | #err string`.
+A choice could contain types without tag, like `int | #err string`.
 
-### Alias
+### Naming what is in a parameter
 
-See [[alias declarations|Alias declarations]].
+`func #point (x: int, y: int) 'norm2' => x * x + y * y` would directly give a name to the values of the tuple.

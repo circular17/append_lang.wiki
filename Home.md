@@ -19,12 +19,12 @@ Each page separates two things:
 | [[Lambda functions]] | `@x => ...`, `'name'`, `(int -> bool)` | composition, shared objects |
 | [[Flow control]] | `? else`, `loop`, `break`, `next` | `wise`, `repeat` |
 | [[Pattern matching]] | `\| pattern -> ...` | records and lists |
-| [[Type declarations]] | types with tags | tuples, generics |
+| [[Type declarations]] | tags, names of types | choices between named types, generics |
 | [[Missing values and errors]] | `int?`, `int!`, `fill`, `recover`, `require` | `when` block, `resume` |
-| [[Alias declarations]] | | everything |
+| [[Alias declarations]] | `type name = ...` | generic aliases |
 | [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at`, `map`, `where`, `sort`, `reduce` | `mut` |
 | [[Range]] | `1..=10`, `0..<10` | steps, descending ranges |
-| [[Composite types]] | | tuples, sets, dictionaries, enumerators |
+| [[Composite types]] | tuples | sets, dictionaries, enumerators |
 | [[Record]] | | everything |
 | [[Keywords]] | reserved words of today | words considered |
 | [[Translation]] | | writing programs in any language |
@@ -44,6 +44,9 @@ Each page separates two things:
 | `str` | `string` |
 | `yes and no` | `yes & no` |
 | `x ?? 0` | `x \ fill 0` or `x \ recover 0` |
+| `int * int` | `(int, int)` |
+| `#circle radius: float` | `#circle float` |
+| `alias` | `type` |
 | `#done` | `#ok` without value |
 | errors returned automatically | `x \ require` |
 | `$n` for a variable | `n` |

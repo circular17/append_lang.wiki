@@ -1,6 +1,6 @@
 💡 This page contains ideas, except where ✅ is written. The examples need to be adapted to the current syntax.
 
-What exists today to combine values: [[lists|List]] and [[types with tags|Type declarations]].
+What exists today to combine values: tuples, [[lists|List]] and [[tags|Type declarations]].
 
 Composite types represent aggregated or organized data. They broadly encompass collections, associations, and tagged values.
 
@@ -12,7 +12,7 @@ A collection is a series of values while an association pairs keys with values. 
 ```text
 Name         Syntax      Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
 -----------  ----------  -------  ---------  -----------  ---------  ---------  ------  ---------
-Tuple        T*U           Yes       No          Yes         Yes        No        No       No
+Tuple        (T, U)        Yes       No          Yes         Yes        No        No       No
 List         [T]           Yes       Yes         No          Yes        No        No       No
 Linked list  T<>           Yes       No          No          No         Yes       No       No
 Set          set{T}        No        No          No          Yes        No        Yes      No
@@ -32,12 +32,18 @@ Note: in records, keys are identifiers with potential varied types. Record value
 ## Collections
 
 ### Tuple
-A tuple aggregates a fixed number of values without naming them, in a certain order:
-* `(12, 47)` has type `int * int`.
-* `("hello", 12.23)` has type `string * float`.
+✅ Available. A tuple contains a fixed number of values without naming them, in a certain order. The type is written like the value:
+* `(12, 47)` has type `(int, int)`, which can also be written `int^2`.
+* `("hello", 12.23)` has type `(string, float)`.
 
-You can deconstruct tuples:
-* `let (x, y) = (3, 4)` would assign the value `3` to `x`.
+The values are read with [[pattern matching|Pattern matching]]:
+
+```scala
+func a: int 'divide' b: int => (a / b, a % b)
+17 divide 5 | (@quotient, @rest) -> "{quotient}, rest {rest}" print
+```
+
+💡 `let (x, y) = (3, 4)` could directly define several constants.
 
 ### List
 
@@ -114,4 +120,4 @@ A [[record|Record]] represents a collection of named values. While they bear sim
 
 ## Tagged value
 
-Tags are ✅ available in types declared by the program: see [[type declarations|Type declarations]] and [[missing values and errors|Missing values and errors]].
+Tags are ✅ available: see [[type declarations|Type declarations]] and [[missing values and errors|Missing values and errors]].

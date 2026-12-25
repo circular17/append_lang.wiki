@@ -38,11 +38,11 @@ func n: int 'factorial' -> int!
 Functions can also define an [[operator|Operators]] for other types:
 
 ```scala
-type point = #point x: int; y: int
+type point = #point (int, int)
 func a: point '+' b: point -> point
-  | #point @ax; @ay -> (b | #point @bx; @by -> #point (ax + bx); (ay + by))
+  => (a, b) | (#point (@ax, @ay), #point (@bx, @by)) -> #point (ax + bx, ay + by)
 
-(#point 1; 2) + (#point 3; 4) \ print
+#point (1, 2) + #point (3, 4) \ print
 ```
 
 Functions can be defined inside other functions, and use their variables. Several functions can have the same name with different types of parameters.
