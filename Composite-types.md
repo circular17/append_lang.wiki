@@ -29,6 +29,16 @@ Record      {|a U, b V|}    No        No          Yes         No         No     
 
 Note: in records, keys are identifiers with potential varied types. Record values can be accessed by member name, not by index.
 
+**Current direction for the notation**: the delimiters remind how the value is used.
+
+| | Value | Type | |
+|---|---|---|---|
+| ✅ Tuple | `(2, 3)` | `(int, int)` | |
+| ✅ List | `[2, 3]` | `[int]` | read with `l[0]` |
+| Dictionary | `[5 -> "five"]` | `[int -> string]` | read with `d[5]` |
+| Record | `{. name = "Ada" .}` | `{. name: string .}` | read with `p.name` |
+| Set | `{\| 1, 2 \|}` | `{\| int \|}` | with a vertical bar like a union |
+
 ## Collections
 
 ### Tuple

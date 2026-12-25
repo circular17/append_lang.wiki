@@ -41,4 +41,5 @@ The compiler reports values that are not handled, and cases that are never reach
 ## 💡 Ideas
 
 * An additional condition on a case.
+* A function that matches its parameter currently mentions its type, then its content again in the cases. This could be written only once.
 * Deconstruction of [[records|Record]] and lists.

@@ -16,7 +16,7 @@ Each page separates two things:
 | [[Operators]] | arithmetic, comparison, logic, `++` | sets, composition, exponentiation, bits |
 | [[Function calls]] | `a f b; c`, pipe `\`, `!f` | `mut`, `defer` |
 | [[Function declarations]] | `func`, nested functions | `sub`, `async`, effects, error blocks |
-| [[Lambda functions]] | `@x => ...`, `'name'`, `(int -> bool)` | composition, shared objects |
+| [[Lambda functions]] | `@x => ...`, `'name'`, `(int => bool)` | composition, shared objects |
 | [[Flow control]] | `? else`, `loop`, `break`, `next` | `wise`, `repeat` |
 | [[Pattern matching]] | `\| pattern -> ...` | records and lists |
 | [[Type declarations]] | tags, names of types, choices | generics |

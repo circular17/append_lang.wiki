@@ -48,11 +48,11 @@ The void value `()` is the only possible value for the type `void`. It is writte
 
 ### Several possible types
 
-`(int | string)` is either an `int` or a `string`: see [[type declarations|Type declarations]].
+`int | string` is either an `int` or a `string`: see [[type declarations|Type declarations]].
 
 ### Functions
 
-`(int -> bool)` is a function taking an `int` and giving a `bool`: see [[lambda functions|Lambda functions]].
+`(int => bool)` is a function taking an `int` and giving a `bool`: see [[lambda functions|Lambda functions]].
 
 ### Lists and ranges
 

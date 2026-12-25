@@ -68,7 +68,8 @@ circles map 'area' \ print             // [3, 12]
 * A `shape` can be given where a `drawing` is needed, and a `[circle]` where a `[shape]` is needed.
 * A tag has only one content in a choice, so `point2 | point3` is refused.
 * When a function exists for several types, the most specific one is used.
-* Without a name, a choice is written in brackets: `func p: (point | #empty) 'f'`.
+* A choice can be written without a name: `func p: point | #empty 'f' -> int | #none`. The cases then start on the next line.
+* Brackets are needed when there is also a function: `(int | string) => int` or `int | (string => int)`.
 
 The types do not need a tag. The type of the value is then recognized with `@name: type`:
 

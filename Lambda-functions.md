@@ -54,10 +54,10 @@ func x: int 'square' => x * x
 
 ### Types of functions
 
-The type is written in brackets: `(int -> bool)`, `(int; int -> int)` with several parameters, `(() -> int)` without parameter.
+The type is written like a lambda, in brackets: `(int => bool)`, `(int; int => int)` with several parameters, `(() => int)` without parameter. The brackets are not needed when it is already between delimiters, like in a list: `[int => bool]`.
 
 ```scala
-func l: [int] 'count_if' test: (int -> bool) -> int {
+func l: [int] 'count_if' test: (int => bool) -> int {
   var n = 0
   l loop @x { x test ? n += 1 }
   n
@@ -72,7 +72,7 @@ A variable containing a function has precedence over the functions with the same
 A function used as a value keeps the variables as they were when it was created. It can read them but not modify them.
 
 ```scala
-func n: int 'adder' -> (int -> int) => @x => x + n
+func n: int 'adder' -> (int => int) => @x => x + n
 var add_ten = 10 adder
 5 add_ten \ print                            // 15
 ```
