@@ -29,7 +29,7 @@ func p: point3 'dimension' => 3
 #point (1, 2, 3) \ dimension \ print   // 3
 ```
 
-### Choice between tags
+### Choice between types
 
 A type can accept several tags. It can contain itself.
 
@@ -49,11 +49,30 @@ t sum \ print
 * A value can be given to any type that accepts its tag.
 * With `var t = #empty`, the variable only accepts `#empty`. With `var t: tree = #empty`, it accepts any `tree`.
 
+A choice can include types that already have a name. All their tags are accepted:
+
+```scala
+type point = #point int^2
+type circle = #circle (point, int)
+type shape = point | circle | #empty
+type drawing = shape | #text string
+
+func s: shape 'area' -> int
+  | #circle (_, @r) -> 3 * r * r
+  | _ -> 0
+
+let circles = [#circle (#point (0, 0), 1), #circle (#point (5, 5), 2)]
+circles map 'area' \ print             // [3, 12]
+```
+
+* A `shape` can be given where a `drawing` is needed, and a `[circle]` where a `[shape]` is needed.
+* A tag has only one content in a choice, so `point2 | point3` is refused.
+* When a function exists for several types, the most specific one is used.
+* Without a name, a choice is written in brackets: `func p: (point | #empty) 'f'`.
+
 ## 💡 Ideas
 
-### Choice between types with a name
-
-`type shape = point2 | #empty` would combine a type that already has a name with other tags.
+### Records
 
 [[Records|Record]] could be put after a tag, to name what it contains.
 

@@ -19,7 +19,7 @@ Each page separates two things:
 | [[Lambda functions]] | `@x => ...`, `'name'`, `(int -> bool)` | composition, shared objects |
 | [[Flow control]] | `? else`, `loop`, `break`, `next` | `wise`, `repeat` |
 | [[Pattern matching]] | `\| pattern -> ...` | records and lists |
-| [[Type declarations]] | tags, names of types | choices between named types, generics |
+| [[Type declarations]] | tags, names of types, choices | generics |
 | [[Missing values and errors]] | `int?`, `int!`, `fill`, `recover`, `require` | `when` block, `resume` |
 | [[Alias declarations]] | `type name = ...` | generic aliases |
 | [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at`, `map`, `where`, `sort`, `reduce` | `mut` |
