@@ -58,9 +58,13 @@ The void value `()` is the only possible value for the type `void`. It is writte
 
 `[int]` is a [[list|List]] of `int`. The type `range` contains the integers between two values: see [[range|Range]].
 
+### Records
+
+`{. name: string, age: int .}` contains values with a name: see [[record|Record]].
+
 ## 💡 Ideas
 
 * `int` could contain any integer without any limit, for example `100e50`.
-* Types could be combined into other [[composite types|Composite types]]: enumerator, linked list, set, dictionary and [[record|Record]].
+* Types could be combined into other [[composite types|Composite types]]: enumerator, linked list, set and dictionary.
 * The concatenation operator `++`, available for strings and lists, would work for most composite types.
 * A type for exact decimal numbers, in particular for prices.

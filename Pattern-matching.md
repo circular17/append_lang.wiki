@@ -33,6 +33,7 @@ func s: shape 'area' -> float
 | `5`, `"a"`, `yes` | this value |
 | `< 5` | also `<=`, `>`, `>=`, `!=` |
 | `(@x, 0)` | a tuple with these values |
+| `{. name = @n, age > 18 .}` | a record with these values, the other fields being ignored |
 | `#circle @r`, `#empty` | this tag |
 | `0, 1` | one of the patterns |
 
@@ -42,4 +43,4 @@ The compiler reports values that are not handled, and cases that are never reach
 
 * An additional condition on a case.
 * A function that matches its parameter currently mentions its type, then its content again in the cases. This could be written only once.
-* Deconstruction of [[records|Record]] and lists.
+* Deconstruction of lists.

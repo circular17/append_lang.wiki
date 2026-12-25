@@ -89,10 +89,6 @@ A value must be recognized before using it as an `int`: `j + 1` is an error.
 
 ## 💡 Ideas
 
-### Records
-
-[[Records|Record]] could be put after a tag, to name what it contains.
-
 ### Generics
 
 Generics could be defined with the generic parameters and a dash as a prefix:

@@ -1,6 +1,6 @@
 💡 This page contains ideas, except where ✅ is written. The examples need to be adapted to the current syntax.
 
-What exists today to combine values: tuples, [[lists|List]] and [[tags|Type declarations]].
+What exists today to combine values: tuples, [[lists|List]], [[records|Record]] and [[tags|Type declarations]].
 
 Composite types represent aggregated or organized data. They broadly encompass collections, associations, and tagged values.
 
@@ -24,7 +24,7 @@ Enumerator   T-enum        No        No          No          No         No      
 Name        Syntax        Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
 ----------  ------------  -------  ---------  -----------  ---------  ---------  ------  ---------
 Dictionary  dict{T->U}      No        Yes         No          Yes        No        Yes    No
-Record      {|a U, b V|}    No        No          Yes         No         No        Yes    Property
+Record      {.a: U, b: V.}  No        No          Yes         No         No        Yes    Property
 ```
 
 Note: in records, keys are identifiers with potential varied types. Record values can be accessed by member name, not by index.
@@ -36,7 +36,7 @@ Note: in records, keys are identifiers with potential varied types. Record value
 | ✅ Tuple | `(2, 3)` | `(int, int)` | |
 | ✅ List | `[2, 3]` | `[int]` | read with `l[0]` |
 | Dictionary | `[5 -> "five"]` | `[int -> string]` | read with `d[5]` |
-| Record | `{. name = "Ada" .}` | `{. name: string .}` | read with `p.name` |
+| ✅ Record | `{. name = "Ada" .}` | `{. name: string .}` | read with `p.name` |
 | Set | `{\| 1, 2 \|}` | `{\| int \|}` | with a vertical bar like a union |
 
 ## Collections
@@ -115,18 +115,9 @@ A dictionary pairs unique keys with corresponding values.
 
 ### Record
 
-A [[record|Record]] represents a collection of named values. While they bear similarities to objects in object-oriented programming with attributes such as properties and constructors, records in Append have their distinctive characteristics. Records can either be anonymous or have a designated type name.
+✅ Available: see [[record|Record]].
 
-**Basic Usage**: Create a point with an anonymous type.
-* `let p1 = {| x: 4, y: 6 |}` defines a point that assumes the type `{| x int, y int |}`, which can also be written as `{| x/y int |}`.
-
-**Named Records**: Naming a record gives it a unique identity.
-* `var r = new Rectangle {| x: 0, y: 0, width: 100, height: 100 |}` defines a variable rectangle of the named type `Rectangle`. This name differentiates it from a similar anonymous record. The [[record|Record]] type must be defined using the `record` keyword. 
-
-**Deconstruction**: Records also support deconstruction.
-
-* `let {| x |} = {| x: 4; y: 6 |}` extracts the specific value `x` from the record into a local constant `x`.
-* `let {| x: horizontal |} = {| x: 4; y: 6 |}` will renaming during deconstruction storing the value in a local constant `horizontal`.
+💡 `let {. x = @x .} = p` could directly define constants from the fields.
 
 ## Tagged value
 
