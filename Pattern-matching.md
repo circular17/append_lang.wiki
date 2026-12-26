@@ -34,10 +34,33 @@ func s: shape 'area' -> float
 | `< 5` | also `<=`, `>`, `>=`, `!=` |
 | `(@x, 0)` | a tuple with these values |
 | `{. name = @n, age > 18 }` | a record with these values, the other fields being ignored |
+| `[]`, `[@a, @b]` | a list with this number of elements |
+| `[@first, ...@rest]` | a list with at least one element, `rest` being the other ones |
 | `#circle @r`, `#empty` | this tag |
 | `0, 1` | one of the patterns |
 
 The compiler reports values that are not handled, and cases that are never reached.
+
+### Lists
+
+`...` stands for any number of elements. It can be anywhere in the list, once, with or without a name. All the lengths must be handled, so the empty list cannot be forgotten.
+
+```scala
+func names: [string] 'describe' -> string
+  | [] -> "nobody"
+  | [@name] -> name
+  | [@a, @b] -> "{a} and {b}"
+  | [@first, ..., @last] -> "from {first} to {last}"
+
+["Ada", "Tim"] describe \ print              // Ada and Tim
+["Ada", "Alan", "Tim"] describe \ print      // from Ada to Tim
+
+func numbers: [int] 'total' -> int
+  | [] -> 0
+  | [@first, ...@rest] -> first + rest total
+
+[1, 2, 3] total \ print                      // 6
+```
 
 ### Without cases
 
@@ -72,4 +95,4 @@ func _: int 'describe' -> string
 ## 💡 Ideas
 
 * An additional condition on a case.
-* Deconstruction of lists.
+* The type `[int, ...]` for a list with at least one element, written like the pattern.

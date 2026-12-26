@@ -74,5 +74,6 @@ grid print
 
 ## 💡 Ideas
 
+* `myList without 5` to remove a value and `myList has 5` to look for it, like in a [[dictionary|Composite types]].
 * `mut myList add 12`, to allow a function to modify the list of the caller.
 * Other collections: see [[composite types|Composite types]].
