@@ -3,8 +3,8 @@
 | Type | Values | |
 |---|---|---|
 | `bool` | `yes`, `no` | |
-| `int` | `42`, `-123` | 64 bits |
-| `float` | `-12.45`, `34.0e10` | 64 bits, always written with a point or an exponent |
+| `int` | `42`, `-123`, `#inf` | 64 bits |
+| `float` | `-12.45`, `34.0e10`, `#inf` | 64 bits, always written with a point or an exponent |
 | `string` | `"hello"` | Unicode characters |
 | `void` | `()` | absence of value |
 
@@ -26,6 +26,32 @@ yes != no \ print
 -10.0 > -20.0 \ print
 2 float + 0.5 \ print
 ```
+
+### Special numbers
+
+Both `int` and `float` contain `#inf`, `-#inf` and `#undef`, so a calculation always gives a number:
+
+```scala
+[5 / 0, -5 / 0, 0 / 0] print                // [#inf, -#inf, #undef]
+9000000000000000000 * 2 \ print             // #inf, as it is too large
+
+func list: [int] 'average' => (list reduce 0; '+') / list count
+
+func list: [int] 'report' => list average
+  | #undef -> "no value"
+  | #inf, -#inf -> "too large"
+  | @n -> "average: {n}"
+
+[] report \ print                           // no value
+5 / 0 \ finite \ fill 100 \ print           // 100
+
+var maximum: float = -#inf
+```
+
+* They are kept by the following calculations: `#undef + 1` is `#undef`.
+* `finite` gives an `int?` or a `float?`, which is `#none` for a special number.
+* `#undef = #undef` is true, but it is neither less nor greater than another number.
+* The type comes from what is around, like in `5 + #inf`. Otherwise, write `#inf float`.
 
 ### String
 
