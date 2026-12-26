@@ -72,7 +72,7 @@ The list is evaluated once: changing it during the loop does not change what the
 
 ### Loop on other data
 
-`loop` could also go through [[sets, dictionaries and enumerators|Composite types]].
+`loop` could also go through [[sets and enumerators|Composite types]].
 
 ### Block about a value
 

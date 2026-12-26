@@ -24,7 +24,7 @@ Each page separates two things:
 | [[Alias declarations]] | `type name = ...` | |
 | [[List]] | `[int]`, `a[0]`, `++=`, `count`, `at`, `map`, `where`, `sort`, `reduce` | `mut` |
 | [[Range]] | `1..=10`, `0..<10` | steps, descending ranges |
-| [[Composite types]] | tuples, records | sets, dictionaries, enumerators |
+| [[Composite types]] | tuples, records, dictionaries | sets, enumerators |
 | [[Record]] | `{. name = "Ada" }`, `p.name` | default values, copy with a change |
 | [[Keywords]] | reserved words of today | words considered |
 | [[Translation]] | | writing programs in any language |

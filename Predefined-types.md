@@ -91,6 +91,6 @@ The void value `()` is the only possible value for the type `void`. It is writte
 ## 💡 Ideas
 
 * `int` could contain any integer without any limit, for example `100e50`.
-* Types could be combined into other [[composite types|Composite types]]: enumerator, linked list, set and dictionary.
+* Types could be combined into other [[composite types|Composite types]]: enumerator, linked list and set.
 * The concatenation operator `++`, available for strings and lists, would work for most composite types.
 * A type for exact decimal numbers, in particular for prices.

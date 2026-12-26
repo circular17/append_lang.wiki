@@ -23,7 +23,7 @@ Enumerator   T-enum        No        No          No          No         No      
 ```text
 Name        Syntax        Ordered  Indexable  Deconstruct  Countable  Recursive  Unique  Lazy eval
 ----------  ------------  -------  ---------  -----------  ---------  ---------  ------  ---------
-Dictionary  dict{T->U}      No        Yes         No          Yes        No        Yes    No
+Dictionary  [T -> U]        Yes       Yes         No          Yes        No        Yes    No
 Record      {. a: U, b: V }  No        No          Yes         No         No        Yes    Property
 ```
 
@@ -35,7 +35,7 @@ Note: in records, keys are identifiers with potential varied types. Record value
 |---|---|---|---|
 | ✅ Tuple | `(2, 3)` | `(int, int)` | |
 | ✅ List | `[2, 3]` | `[int]` | read with `l[0]` |
-| Dictionary | `[5 -> "five"]` | `[int -> string]` | read with `d[5]` |
+| ✅ Dictionary | `[5 -> "five"]` | `[int -> string]` | read with `d[5]` |
 | ✅ Record | `{. name = "Ada" }` | `{. name: string }` | read with `p.name` |
 | Set | `{\| 1, 2 }` | `{\| int }` | with a vertical bar like a union |
 
@@ -108,10 +108,35 @@ All collections are compatible with the `enum`/`asyncEnum` type because they can
 
 ### Dictionary
 
-A dictionary pairs unique keys with corresponding values.
-* `var d = dict{5 -> "five", 7 -> "seven"}` defines a variable dictionary of type `dict{int -> string}`.
-* `d[5] := "cinco"` changes the value associated with the key `5`.
-* `mut d del 5` removes the key `5`.
+✅ Available. A dictionary pairs unique keys with corresponding values. The type is written like the value, for example `[string -> int]`:
+
+```scala
+var ages = ["Ada" -> 36, "Alan" -> 41]
+ages["Tim"] := 25                    // adds the key or replaces its value
+ages["Ada"] print                    // #ok 36
+ages["Bob"] \ fill 0 \ print         // 0
+ages has "Tim" \ print               // yes
+ages := ages without "Tim"
+ages keys \ print                    // ["Ada", "Alan"]
+ages loop (@name, @age) { "{name}: {age}" print }
+```
+
+As a key can be missing, reading gives an [[optional value|Missing values and errors]]. To change a value according to the current one, tell what to do if it is missing:
+
+```scala
+var counts: [string -> int] = []
+["a", "b", "a"] loop @w { counts[w] fill 0 += 1 }    // starts with 0
+counts print                                         // ["a" -> 2, "b" -> 1]
+
+var stock = ["pen" -> 5]
+func item: string 'sell' n: int -> void! {
+  stock[item] require "unknown item" -= n            // leaves the function
+  #ok
+}
+"ink" sell 1 \ print                                 // #err "unknown item"
+```
+
+The keys stay in the order in which they were added, but two dictionaries are equal whatever the order.
 
 ### Record
 
